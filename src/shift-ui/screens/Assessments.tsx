@@ -14,12 +14,12 @@ const CHAT_MIN = 380
    sharing the row (the container query in the stylesheet uses the same). */
 const NARROW = 980
 
-/* The Assessment Center: a harness of three columns. Every active assessment
+/* Channels, one per assessment: a harness of three columns. Every active assessment
    is an open session on the left, the selected one's conversation with the
    agent is in the middle, and side panels open on the right. Both side columns
    resize. There is no Ask Shift here; the channel is the agent. */
-export function Assessments() {
-  const [selected, setSelected] = useState(activeAssessments[0].vendor)
+export function Assessments({ vendor }: { vendor?: string }) {
+  const [selected, setSelected] = useState(vendor ?? activeAssessments[0].vendor)
   const [panel, setPanel] = useState(true)
   const [listW, setListW] = useState(LIST.initial)
   const [panelW, setPanelW] = useState(PANEL.initial)
@@ -68,7 +68,7 @@ export function Assessments() {
 
   return (
     <>
-      <Nav active="Assessments" />
+      <Nav active="Assessments" sub="Channels" />
       <div ref={frame} className="s-ac" data-dragging={dragging}>
         <AssessmentList selected={selected} onSelect={setSelected} width={list}>
           <ResizeHandle edge="right" width={list} initial={LIST.initial} clamp={clampList} onWidth={setListW} onDragging={setDragging} label="Resize assessments" />
