@@ -15,11 +15,24 @@ const FLOAT_H = 480
 /* The Shift app shell: the nav stays put, the page scrolls in its own column,
    and Ask Shift pushes in beside it from a floating button. Every screen sits
    inside this, so the nav, the panel and the highlighting behave the same. */
-export function ShiftFrame({ active, script = dashboardAsk, children }: { active: string; script?: AskScript; children: ReactNode }) {
+export function ShiftFrame({
+  active,
+  sub,
+  script = dashboardAsk,
+  initialMode = 'closed',
+  children,
+}: {
+  active: string
+  sub?: string
+  script?: AskScript
+  /* How Ask Shift starts: closed behind its button, or already docked beside the page. */
+  initialMode?: AskMode
+  children: ReactNode
+}) {
   /* Closed, a floating window above the button, or docked as a side panel. The
      last way it was open is how the button opens it next. */
-  const [mode, setMode] = useState<AskMode>('closed')
-  const [preferred, setPreferred] = useState<'float' | 'docked'>('float')
+  const [mode, setMode] = useState<AskMode>(initialMode)
+  const [preferred, setPreferred] = useState<'float' | 'docked'>(initialMode === 'docked' ? 'docked' : 'float')
   const [exiting, setExiting] = useState(false)
   const askOpen = mode !== 'closed'
   const [askWidth, setAskWidth] = useState(420)
@@ -71,7 +84,7 @@ export function ShiftFrame({ active, script = dashboardAsk, children }: { active
   }, [lit])
   return (
     <>
-      <Nav active={active} />
+      <Nav active={active} sub={sub} />
       <div
         className="s-body"
         data-dragging={dragging}

@@ -1,16 +1,15 @@
 import { useContext } from 'react'
-import { Bell, ChevronDown, Gear, ShiftMark } from '../icons'
+import { Bell, Check, ChevronDown, Gear, ShiftMark } from '../icons'
 import { NavigateContext } from '../navigation'
+import { Menu } from './Menu'
 
-const links = [
-  { label: 'Home', menu: false },
-  { label: 'Inventory', menu: true },
-  { label: 'Findings', menu: true },
-  { label: 'Assessments', menu: true },
-]
+const links = ['Home', 'Inventory', 'Findings', 'Assessments']
 
-/* Top bar. Static for now. */
-export function Nav({ active = 'Home' }: { active?: string }) {
+/* Pages under a link; the chevron says the link opens a menu of them. */
+const pages: Record<string, string[]> = { Assessments: ['Assessment Center', 'Channels'] }
+
+/* Top bar. `sub` is the page open under the active link. */
+export function Nav({ active = 'Home', sub }: { active?: string; sub?: string }) {
   const go = useContext(NavigateContext)
   return (
     <header className="s-nav">
@@ -19,17 +18,50 @@ export function Nav({ active = 'Home' }: { active?: string }) {
         Shift
       </div>
       <nav className="s-nav-links" aria-label="Shift">
-        {links.map((l) => (
-          <span
-            key={l.label}
-            className="s-nav-link"
-            data-active={l.label === active}
-            {...(go && { role: 'link', tabIndex: 0, onClick: () => go(l.label), onKeyDown: (e) => e.key === 'Enter' && go(l.label) })}
-          >
-            {l.label}
-            {l.menu && <ChevronDown size={11} />}
-          </span>
-        ))}
+        {links.map((l) =>
+          pages[l] && go ? (
+            <Menu
+              key={l}
+              below
+              label={l}
+              trigger={({ open, toggle }) => (
+                <button type="button" className="s-nav-link" data-active={l === active} aria-haspopup="menu" aria-expanded={open} onClick={toggle}>
+                  {l}
+                  <ChevronDown size={11} />
+                </button>
+              )}
+            >
+              {(close) =>
+                pages[l].map((p) => (
+                  <button
+                    key={p}
+                    type="button"
+                    role="menuitem"
+                    className="s-menu-item"
+                    aria-current={p === sub ? 'page' : undefined}
+                    onClick={() => {
+                      close()
+                      go(p)
+                    }}
+                  >
+                    {p}
+                    {p === sub && <Check size={13} />}
+                  </button>
+                ))
+              }
+            </Menu>
+          ) : (
+            <span
+              key={l}
+              className="s-nav-link"
+              data-active={l === active}
+              {...(go && { role: 'link', tabIndex: 0, onClick: () => go(l), onKeyDown: (e) => e.key === 'Enter' && go(l) })}
+            >
+              {l}
+              {pages[l] && <ChevronDown size={11} />}
+            </span>
+          ),
+        )}
       </nav>
       <div className="s-nav-right">
         <button type="button" className="s-icon-btn" aria-label="Notifications">

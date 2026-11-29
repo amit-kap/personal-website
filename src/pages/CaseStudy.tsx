@@ -33,7 +33,7 @@ export default function CaseStudy() {
   const study = getCaseStudyBySlug(slug)
   const corner = useRef<HTMLAnchorElement>(null)
   const [size, setSize] = useState<ReadSize>(readSize)
-  const [screen, setScreen] = useState('Assessments')
+  const [screen, setScreen] = useState('Assessment Center')
   const pickSize = (next: ReadSize) => {
     try {
       localStorage.setItem(SIZE_KEY, next)
@@ -177,7 +177,7 @@ export default function CaseStudy() {
           </div>
         </article>
 
-        {/* The supervisor story ends on the real product, opened on Assessments, as wide as on the Shift page. */}
+        {/* The supervisor story ends on the real product, opened on the Assessment Center, as wide as on the Shift page. */}
         {slug === 'designing-for-the-supervisor' && (
           <section className="h01-live" aria-label="Feature preview">
             <LiveShift screen={screen} onScreen={setScreen} label="Feature preview" />

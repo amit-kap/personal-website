@@ -50,7 +50,13 @@ export default function ShiftPage() {
 
         <LiveShift screen={screen} onScreen={setScreen} />
 
-        <WorkTabs tabs={TABS} active={screen} onPick={setScreen} label="Shift screens" />
+        {/* Both Assessments pages light the Assessments tab; the tab itself opens Channels. */}
+        <WorkTabs
+          tabs={TABS}
+          active={screen === 'Channels' || screen === 'Assessment Center' ? 'Assessments' : screen}
+          onPick={setScreen}
+          label="Shift screens"
+        />
 
         <Bento
           tiles={TILES}

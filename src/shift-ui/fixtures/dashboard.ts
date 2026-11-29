@@ -2,7 +2,7 @@
    (01-shift-dashboard). Presentation-only: no logic lives here. */
 
 export interface StatTileData {
-  value: number
+  value: number | string
   trend: 'up' | 'down'
   label: string
   sub: string

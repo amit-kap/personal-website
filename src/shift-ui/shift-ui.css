@@ -3189,3 +3189,360 @@
   font-size: 12px;
   color: var(--s-muted);
 }
+
+/* Top bar: a link with pages under it opens a menu of them, below and left-aligned. */
+.shift-ui button.s-nav-link {
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  color: inherit;
+  cursor: pointer;
+}
+.shift-ui button.s-nav-link[data-active='true'] {
+  background: var(--s-ink);
+  color: #fff;
+}
+.shift-ui .s-nav .s-menu[data-below='true'] {
+  left: 0;
+  right: auto;
+  min-width: 168px;
+}
+.shift-ui .s-nav .s-menu-item[aria-current='page'] {
+  font-weight: 500;
+}
+
+/* Assessment Center */
+.shift-ui .s-ac-row {
+  display: grid;
+  gap: 12px;
+  margin-top: 12px;
+}
+.shift-ui .s-ac-row-wide {
+  grid-template-columns: 3fr 2fr;
+}
+.shift-ui .s-ac-row-thirds {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.shift-ui .s-ac-row .s-panel {
+  min-height: 0;
+}
+@container shift-page (max-width: 900px) {
+  .shift-ui .s-ac-row-wide,
+  .shift-ui .s-ac-row-thirds {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Group labels on the Assessment Center sit closer above their row. */
+.shift-ui .s-group-gap {
+  margin-top: 32px;
+}
+.shift-ui .s-group-gap + .s-ac-row {
+  margin-top: 0;
+}
+
+/* Action items: one row each, a single button on the right. The decision is the one primary button. */
+.shift-ui .s-actions {
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.shift-ui .s-action {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) 40px 132px;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 8px 6px;
+  border-bottom: 1px solid var(--s-line-soft);
+  font-size: 12px;
+}
+.shift-ui .s-action:last-child {
+  border-bottom: 0;
+}
+.shift-ui .s-action-icon {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 4px;
+  background: var(--s-agent-bg);
+  color: var(--s-agent);
+}
+.shift-ui .s-action-text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+.shift-ui .s-action-text b {
+  font-size: 13px;
+  font-weight: 500;
+}
+.shift-ui .s-action-text span {
+  overflow: hidden;
+  color: var(--s-muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.shift-ui .s-action-waited {
+  color: var(--s-muted);
+  text-align: right;
+}
+.shift-ui .s-action-btn {
+  justify-content: center;
+  gap: 6px;
+}
+.shift-ui .s-action-primary {
+  background: var(--s-agent);
+  color: #fff;
+}
+.shift-ui .s-action-primary:hover {
+  background: #6a4bc4;
+}
+.shift-ui .s-action-btn:disabled {
+  background: none;
+  color: var(--s-low);
+  cursor: default;
+}
+
+/* In flight: the count, one bar split by who each assessment waits on, and a line per group. */
+.shift-ui .s-status-w {
+  margin-top: 14px;
+  font-size: 12px;
+}
+.shift-ui .s-status-num {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  color: var(--s-muted);
+}
+.shift-ui .s-status-num b {
+  font-size: 32px;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--s-ink);
+}
+.shift-ui .s-pipe {
+  display: flex;
+  gap: 3px;
+  height: 10px;
+  margin-top: 14px;
+}
+.shift-ui .s-pipe span {
+  border-radius: 3px;
+}
+.shift-ui [data-part='you'] {
+  background: var(--s-agent);
+}
+.shift-ui [data-part='vendor'] {
+  background: #4c7fec;
+}
+.shift-ui [data-part='agent'] {
+  background: #c9cbd3;
+}
+.shift-ui .s-status-groups {
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.shift-ui .s-status-groups li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  border-bottom: 1px solid var(--s-line-soft);
+  color: var(--s-ink-2);
+}
+.shift-ui .s-status-groups li:last-child {
+  border-bottom: 0;
+}
+.shift-ui .s-status-groups i {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+}
+.shift-ui .s-status-logos {
+  display: flex;
+  gap: 4px;
+  margin-left: auto;
+}
+.shift-ui .s-status-logos button {
+  display: grid;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  cursor: pointer;
+  transition: transform 140ms ease;
+}
+.shift-ui .s-status-logos button:hover {
+  transform: translateY(-1px);
+}
+.shift-ui .s-status-groups b {
+  width: 16px;
+  text-align: right;
+  font-weight: 600;
+  color: var(--s-ink);
+}
+
+.shift-ui .s-ac-row-half {
+  grid-template-columns: 1fr 1fr;
+}
+@container shift-page (max-width: 900px) {
+  .shift-ui .s-ac-row-half {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Upcoming: a date block, the vendor and what happens, and a quick action. */
+.shift-ui .s-upcoming {
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 12px;
+}
+.shift-ui .s-upcoming li {
+  display: grid;
+  grid-template-columns: 34px 20px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  height: 44px;
+  border-bottom: 1px solid var(--s-line-soft);
+}
+.shift-ui .s-upcoming li:last-child {
+  border-bottom: 0;
+}
+.shift-ui .s-date {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.1;
+  color: var(--s-muted);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.shift-ui .s-date b {
+  color: var(--s-ink);
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.shift-ui .s-upcoming-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.shift-ui .s-upcoming-text b {
+  font-weight: 500;
+}
+.shift-ui .s-upcoming-text span {
+  overflow: hidden;
+  color: var(--s-muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.shift-ui .s-upcoming-btn {
+  height: 24px;
+  gap: 5px;
+  border: 1px solid var(--s-line);
+  font-size: 11px;
+}
+.shift-ui .s-upcoming-btn:disabled {
+  border-color: transparent;
+  color: var(--s-low);
+  cursor: default;
+}
+
+/* Audit readiness: a bar per audit, coloured by how ready the evidence is. */
+.shift-ui .s-audits {
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  font-size: 12px;
+}
+.shift-ui .s-audit-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+.shift-ui .s-audit-top b {
+  font-weight: 500;
+}
+.shift-ui .s-audit-top span,
+.shift-ui .s-audit-foot {
+  color: var(--s-muted);
+  font-size: 11px;
+}
+.shift-ui .s-audit-bar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 34px;
+  align-items: center;
+  gap: 10px;
+  margin-top: 6px;
+}
+.shift-ui .s-audit-track {
+  height: 8px;
+  border-radius: 4px;
+  background: var(--s-line-soft);
+}
+.shift-ui .s-audit-track span {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+}
+.shift-ui .s-audit-bar b {
+  text-align: right;
+  font-weight: 600;
+}
+.shift-ui .s-audits [data-tone='good'] {
+  background: var(--s-low);
+}
+.shift-ui .s-audits [data-tone='mid'] {
+  background: var(--s-elevated);
+}
+.shift-ui .s-audits [data-tone='low'] {
+  background: var(--s-high);
+}
+.shift-ui .s-audits b[data-tone] {
+  background: none;
+}
+.shift-ui .s-audits b[data-tone='good'] {
+  color: var(--s-low);
+}
+.shift-ui .s-audits b[data-tone='mid'] {
+  color: #a8870f;
+}
+.shift-ui .s-audits b[data-tone='low'] {
+  color: var(--s-high);
+}
+.shift-ui .s-audit-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 5px;
+}
+.shift-ui .s-audit-foot .s-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.shift-ui .s-audit-foot .s-link:disabled {
+  color: var(--s-low);
+  cursor: default;
+}
+
+/* What the Fleet Agent points at. */
+.shift-ui .s-action[data-highlight='true'] {
+  box-shadow: inset 0 0 0 1px var(--s-agent);
+  border-radius: 4px;
+  background: var(--s-agent-bg);
+}
