@@ -1,16 +1,18 @@
-import { useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
+import { Fragment, useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight, ArrowUpRight, Download, Minus, Plus, Send } from 'lucide-react'
 import './home01.css'
 import ScreenWall from './ScreenWall'
 import SiteFooter from './SiteFooter'
 import { CV_PDF_URL } from '@/lib/cvPdf'
+import home from '@/content/home.json'
 
 const base = import.meta.env.BASE_URL
 
 /* What the 20% adds, typed in and deleted with a cursor line. "enjoyable" is last and stays longest. */
 // Design words, then the business ones: each finishes "My 20% makes it …".
-const WORDS = ['clear', 'simple', 'precise', 'fast', 'trusted', 'sell', 'stick', 'scale', 'enjoyable']
+// The copy lives in src/content/home.json, which also feeds llms.txt.
+const WORDS = home.headline.words
 const TYPE = 90 // ms per letter typed
 const DELETE = 45 // ms per letter deleted
 const HOLD = 1800
@@ -159,15 +161,15 @@ export default function Home() {
         <header className="h01-head">
           <img src={`${base}home01/ak-logo.svg`} alt="" width={72} height={40} />
           <div>
-            <p className="h01-name">Amit Kaplinsky</p>
-            <p className="h01-role">A designer and a builder, based in Tel Aviv.</p>
+            <p className="h01-name">{home.name}</p>
+            <p className="h01-role">{home.role}</p>
           </div>
         </header>
 
         <h1 className="h01-title">
-          <span className="h01-line">AI gets you 80% of the way.</span>
+          <span className="h01-line">{home.headline.line}</span>
           <b className="h01-line">
-            My 20% makes it{' '}
+            {home.headline.lead}{' '}
             <span className="h01-word">
               <span className="sr-only">{word}</span>
               <span aria-hidden="true">{text}</span>
@@ -179,62 +181,54 @@ export default function Home() {
         {/* About, as the first section (Paper "home" frame): the companies are linked in the sentence. */}
         <Section label="About">
           <div className="h01-bio">
-            <p className="h01-para">
-              I went from design school to advertising, then into cybersecurity, where I've spent the{' '}
-              <Link to="/cv">last twelve years</Link> designing products end to end, from the first idea to what ships.
-            </p>
-            <p className="h01-para">
-              I've designed security products from <Link to="/work/checkpoint">Check Point</Link> to AI-native startups, including as founding designer
-              at <Link to="/work/veriti">Veriti</Link> and <Link to="/work/shift">Shift</Link>.
-            </p>
+            {home.about.map((para, i) => (
+              <p className="h01-para" key={i}>
+                {para.map((part, j) => (typeof part === 'string' ? part : <Link key={j} to={part.to}>{part.text}</Link>))}
+              </p>
+            ))}
           </div>
         </Section>
 
         <Section label="Latest case study">
           <ul className="h01-items">
             <li>
-              <Link className="h01-link" to="/case-studies/designing-for-the-supervisor">
-                <span>Designing for the supervisor</span> <ArrowRight size={16} strokeWidth={1.5} aria-hidden />
+              <Link className="h01-link" to={home.latestCaseStudy.to}>
+                <span>{home.latestCaseStudy.title}</span> <ArrowRight size={16} strokeWidth={1.5} aria-hidden />
               </Link>
-              <span className="h01-desc">How risk analysts oversee AI agents at Shift</span>
+              <span className="h01-desc">{home.latestCaseStudy.description}</span>
             </li>
           </ul>
         </Section>
 
         <Section label="Side projects">
-          {/* Each side project links to its live site. */}
+          {/* Each side project links to its live site; one without a link is not live yet, so it shows as plain text. */}
           <ul className="h01-items">
-            <li>
-              <Peek to="glaze"><a className="h01-link" href="https://glaze-studio.amitkap.com" target="_blank" rel="noreferrer" data-umami-event="side-project-glaze">
-                <span>Glaze</span> <Arrow />
-              </a></Peek>
-              <span className="h01-desc">Component library</span>
-            </li>
-            <li>
-              <Peek to="monocle"><a className="h01-link" href="https://monocle.amitkap.com" target="_blank" rel="noreferrer" data-umami-event="side-project-monocle">
-                <span>Monocle</span> <Arrow />
-              </a></Peek>
-              <span className="h01-desc">Markdown editor</span>
-            </li>
-            {/* Not live yet: the name is plain text, with no link or arrow, until it ships. */}
-            <li>
-              <span className="h01-soon">Turntable</span>
-              <span className="h01-desc">Record player for your Apple Music library · Coming soon</span>
-            </li>
+            {home.sideProjects.map((p) => (
+              <li key={p.name}>
+                {'href' in p && p.href && p.peek ? (
+                  <Peek to={p.peek}><a className="h01-link" href={p.href} target="_blank" rel="noreferrer" data-umami-event={p.event}>
+                    <span>{p.name}</span> <Arrow />
+                  </a></Peek>
+                ) : (
+                  <span className="h01-soon">{p.name}</span>
+                )}
+                <span className="h01-desc">{'status' in p && p.status ? `${p.description} · ${p.status}` : p.description}</span>
+              </li>
+            ))}
           </ul>
         </Section>
 
         <p className="h01-status">
           <span className="h01-dot" aria-hidden="true" />
-          Available for new projects
+          {home.availability}
         </p>
 
         <p className="h01-closing">
-          Building something that doesn't feel right yet? <a href="mailto:amitka111@gmail.com">Let's talk.</a>
+          {home.closing.text} <a href={`mailto:${home.email}`}>{home.closing.cta}</a>
         </p>
 
         <div className="h01-actions">
-          <a className="h01-link h01-pill" href="mailto:amitka111@gmail.com">
+          <a className="h01-link h01-pill" href={`mailto:${home.email}`}>
             <span>Contact me</span> <Send size={16} strokeWidth={1.5} aria-hidden />
           </a>
           <a className="h01-link h01-pill" href={CV_PDF_URL} download>
@@ -243,11 +237,12 @@ export default function Home() {
         </div>
 
         <nav className="h01-social" aria-label="Links">
-          <a href="https://www.linkedin.com/in/amitkaplinsky" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-          <span aria-hidden="true">·</span>
-          <a href="https://x.com/Amitka111" target="_blank" rel="noopener noreferrer">X</a>
-          <span aria-hidden="true">·</span>
-          <a href="https://github.com/amit-kap" target="_blank" rel="noopener noreferrer">GitHub</a>
+          {home.social.map((l, i) => (
+            <Fragment key={l.label}>
+              {i > 0 && <span aria-hidden="true">·</span>}
+              <a href={l.href} target="_blank" rel="noopener noreferrer">{l.label}</a>
+            </Fragment>
+          ))}
         </nav>
 
         <SiteFooter />

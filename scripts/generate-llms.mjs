@@ -33,7 +33,17 @@ function routeByPath(path) {
 }
 
 const home = routeByPath('/')
-const homeHeadline = homeCopy.headlineLines.join(' ')
+// The home page renders the same home.json, so these lines match what a visitor reads.
+const homeHeadline = `${homeCopy.headline.line} ${homeCopy.headline.lead} ${homeCopy.headline.words.join(' / ')}.`
+const plain = (para) => para.map((part) => (typeof part === 'string' ? part : part.text)).join('')
+const linked = (para) => para.map((part) => (typeof part === 'string' ? part : `[${part.text}](${SITE_URL}${part.to})`)).join('')
+const homeAbout = homeCopy.about.map(plain).join(' ')
+const homeAboutFull = homeCopy.about.map(linked).join('\n\n')
+const latest = homeCopy.latestCaseStudy
+const sideProjects = homeCopy.sideProjects
+  .map((p) => (p.href ? `- [${p.name}](${p.href}): ${p.description}` : `- ${p.name}: ${p.description}${p.status ? ` (${p.status.toLowerCase()})` : ''}`))
+  .join('\n')
+const socialLinks = homeCopy.social.map((l) => `- ${l.label}: ${l.href}`).join('\n')
 const workItems = readdirSync(join(root, 'src/content/experience'), { withFileTypes: true })
   .filter((entry) => entry.isDirectory())
   .map((entry) => {
@@ -60,11 +70,13 @@ const cv = read('src/content/cv.md').trim()
 
 const quick = `# Amit Kaplinsky
 
-> ${homeCopy.supportingCopy}
+> ${homeCopy.role} ${homeAbout}
 
 ## Homepage
 
 - Headline: ${homeHeadline}
+- Status: ${homeCopy.availability}
+- Latest case study: [${latest.title}](${SITE_URL}${latest.to}): ${latest.description}
 - URL: ${SITE_URL}/
 
 ## Work
@@ -74,6 +86,10 @@ ${workItems.map(({ route, data }) => `- [${route.title}](${route.url}): ${data.b
 ## Writing
 
 ${writingItems.map(({ route, data, body }) => `- [${heading(body)}](${route.url}): ${data.excerpt}`).join('\n')}
+
+## Side projects
+
+${sideProjects}
 
 ## About this portfolio
 
@@ -86,7 +102,8 @@ ${writingItems.map(({ route, data, body }) => `- [${heading(body)}](${route.url}
 - Website: ${SITE_URL}/
 - CV: ${SITE_URL}/cv
 - CV (PDF): ${SITE_URL}/Amit%20Kaplinsky%20CV%2010-2026.pdf
-- LinkedIn: https://www.linkedin.com/in/amitkaplinsky
+- Email: ${homeCopy.email}
+${socialLinks}
 `
 
 const full = `# Amit Kaplinsky | Full portfolio context
@@ -97,9 +114,29 @@ const full = `# Amit Kaplinsky | Full portfolio context
 
 ${homeHeadline}
 
-**Supporting copy**
+**Intro**
 
-${homeCopy.supportingCopy}
+${homeCopy.name}. ${homeCopy.role}
+
+**About**
+
+${homeAboutFull}
+
+**Latest case study**
+
+[${latest.title}](${SITE_URL}${latest.to}): ${latest.description}
+
+**Side projects**
+
+${sideProjects}
+
+**Status**
+
+${homeCopy.availability}. ${homeCopy.closing.text} Email ${homeCopy.email}.
+
+**Links**
+
+${socialLinks}
 
 Canonical URL: ${SITE_URL}/
 

@@ -4,11 +4,37 @@
 
 **Headline**
 
-Senior Product Designer
+AI gets you 80% of the way. My 20% makes it clear / simple / precise / fast / trusted / sell / stick / scale / enjoyable.
 
-**Supporting copy**
+**Intro**
 
-Founding designer at Shift and Veriti. Twelve years designing security products, from Check Point to AI-native startups.
+Amit Kaplinsky. A designer and a builder, based in Tel Aviv.
+
+**About**
+
+I went from design school to advertising, then into cybersecurity, where I've spent the [last twelve years](https://amitkap.com/cv) designing products end to end, from the first idea to what ships.
+
+I've designed security products from [Check Point](https://amitkap.com/work/checkpoint) to AI-native startups, including as founding designer at [Veriti](https://amitkap.com/work/veriti) and [Shift](https://amitkap.com/work/shift).
+
+**Latest case study**
+
+[Designing for the supervisor](https://amitkap.com/case-studies/designing-for-the-supervisor): How risk analysts oversee AI agents at Shift
+
+**Side projects**
+
+- [Glaze](https://glaze-studio.amitkap.com): Component library
+- [Monocle](https://monocle.amitkap.com): Markdown editor
+- Turntable: Record player for your Apple Music library (coming soon)
+
+**Status**
+
+Available for new projects. Building something that doesn't feel right yet? Email amitka111@gmail.com.
+
+**Links**
+
+- LinkedIn: https://www.linkedin.com/in/amitkaplinsky
+- X: https://x.com/Amitka111
+- GitHub: https://github.com/amit-kap
 
 Canonical URL: https://amitkap.com/
 
@@ -448,7 +474,7 @@ The most important product outcome was not the container itself. It was a filter
 
 Tel Aviv · [amitka111@gmail.com](mailto:amitka111@gmail.com) · [+972 54-4878882](https://wa.me/972544878882) · [LinkedIn](https://www.linkedin.com/in/amitkaplinsky) · [amitkap.com](https://amitkap.com)
 
-From design school to the advertising industry, then to high-tech cybersecurity, where I've spent the last twelve years helping companies ship complete product experiences to their users.
+I went from design school to advertising, then into cybersecurity, where I've spent the last twelve years designing products end to end, from the first idea to what ships.
 
 ## Experience
 

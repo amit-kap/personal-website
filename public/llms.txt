@@ -1,10 +1,12 @@
 # Amit Kaplinsky
 
-> Founding designer at Shift and Veriti. Twelve years designing security products, from Check Point to AI-native startups.
+> A designer and a builder, based in Tel Aviv. I went from design school to advertising, then into cybersecurity, where I've spent the last twelve years designing products end to end, from the first idea to what ships. I've designed security products from Check Point to AI-native startups, including as founding designer at Veriti and Shift.
 
 ## Homepage
 
-- Headline: Senior Product Designer
+- Headline: AI gets you 80% of the way. My 20% makes it clear / simple / precise / fast / trusted / sell / stick / scale / enjoyable.
+- Status: Available for new projects
+- Latest case study: [Designing for the supervisor](https://amitkap.com/case-studies/designing-for-the-supervisor): How risk analysts oversee AI agents at Shift
 - URL: https://amitkap.com/
 
 ## Work
@@ -19,6 +21,12 @@
 - [Falling down the rabbit hole](https://amitkap.com/case-studies/falling-down-the-rabbit-hole): How a Check Point team adapted an enterprise product process to ship WatchTower for iOS and Android.
 - [Sailing the Data Oceans](https://amitkap.com/case-studies/sailing-the-data-oceans): How we designed a composable filter grammar for high-volume security insights inside an existing product.
 
+## Side projects
+
+- [Glaze](https://glaze-studio.amitkap.com): Component library
+- [Monocle](https://monocle.amitkap.com): Markdown editor
+- Turntable: Record player for your Apple Music library (coming soon)
+
 ## About this portfolio
 
 - Primary role: Product Designer.
@@ -30,4 +38,7 @@
 - Website: https://amitkap.com/
 - CV: https://amitkap.com/cv
 - CV (PDF): https://amitkap.com/Amit%20Kaplinsky%20CV%2010-2026.pdf
+- Email: amitka111@gmail.com
 - LinkedIn: https://www.linkedin.com/in/amitkaplinsky
+- X: https://x.com/Amitka111
+- GitHub: https://github.com/amit-kap
