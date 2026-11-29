@@ -5,6 +5,7 @@ import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import './home01.css'
 import SiteFooter from './SiteFooter'
+import LiveShift from './LiveShift'
 import { getCaseStudyBySlug } from '@/lib/content'
 
 const base = import.meta.env.BASE_URL
@@ -32,6 +33,7 @@ export default function CaseStudy() {
   const study = getCaseStudyBySlug(slug)
   const corner = useRef<HTMLAnchorElement>(null)
   const [size, setSize] = useState<ReadSize>(readSize)
+  const [screen, setScreen] = useState('Assessments')
   const pickSize = (next: ReadSize) => {
     try {
       localStorage.setItem(SIZE_KEY, next)
@@ -174,6 +176,13 @@ export default function CaseStudy() {
           </ReactMarkdown>
           </div>
         </article>
+
+        {/* The supervisor story ends on the real product, opened on Assessments, as wide as on the Shift page. */}
+        {slug === 'designing-for-the-supervisor' && (
+          <section className="h01-live" aria-label="Feature preview">
+            <LiveShift screen={screen} onScreen={setScreen} label="Feature preview" />
+          </section>
+        )}
 
         <SiteFooter />
       </main>

@@ -539,6 +539,12 @@ html[data-theme='dark'] .h01-app { box-shadow: 0 0 0 1px var(--h01-hair), 0 4px 
    (32px), then a hairline closes the header before Experience. */
 /* The work pages and the CV run the 1024 frame, so their text lines up with the home page and the footer. Case studies stay 880. */
 .h01-case.h01-work .h01-col { width: min(100%, 1024px); }
+/* The live product at the foot of a case study: the Shift page's width (1024 column less its padding), centred on the
+   narrower case study column, with the label and Enlarge in one row above it. */
+.h01-live { align-self: center; display: flex; flex-direction: column; width: min(944px, calc(100vw - 80px)); margin-top: 64px; }
+.h01-live-head { display: flex; align-items: center; justify-content: space-between; }
+.h01-live-head .h01-label { margin: 0; }
+.h01-live-head .h01-enlarge { margin-top: 0; }
 .h01-cv .h01-byline { margin-top: 4px; }
 .h01-cv .h01-byline .h01-role { font-size: 16px; line-height: 24px; color: var(--h01-copy); }
 .h01-cv-contacts { margin-top: 16px; color: var(--h01-label); }

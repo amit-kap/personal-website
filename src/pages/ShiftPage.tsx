@@ -1,14 +1,10 @@
-import { lazy, Suspense, useRef, useState } from 'react'
-import { Loader2, Maximize2, X } from 'lucide-react'
+import { useState } from 'react'
 import './home01.css'
 import SiteFooter from './SiteFooter'
+import LiveShift from './LiveShift'
 import { getWorkBySlug } from '@/lib/content'
 import { Bento, Byline, CornerMark, StoryPreview, WorkTabs, type Tab, type Tile } from './WorkParts'
 import { useViewer } from './useViewer'
-
-
-// The live Shift app loads on demand; a loader in a frame of the same shape stands in until it does, then the app fades in.
-const ShiftApp = lazy(() => import('@/shift-ui/prototypes/ShiftAppPrototype'))
 
 /* One tab per screen of the live app, with the decision behind it; picking one switches the app to that screen. */
 const TABS: Tab[] = [
@@ -34,12 +30,8 @@ const TILES: Tile[] = [
    then the text. */
 export default function ShiftPage() {
   const work = getWorkBySlug('shift')
-  const dialog = useRef<HTMLDialogElement>(null)
   const [screen, setScreen] = useState('Home')
-  const [large, setLarge] = useState(false)
   const viewer = useViewer()
-
-  const hero = work?.heroImage
 
   return (
     <div className="h01 h01-center h01-case h01-work">
@@ -56,51 +48,7 @@ export default function ShiftPage() {
           used it to cut manual review hours and raise vendor onboarding completion.
         </p>
 
-        {/* The real product, live: click the sidebar to move between Home, Inventory and Assessments. Enlarge opens it
-            over the page; both views share the current screen. */}
-        <button
-          type="button"
-          className="h01-enlarge"
-          onClick={() => {
-            setLarge(true)
-            dialog.current?.showModal()
-          }}
-        >
-          <Maximize2 size={16} strokeWidth={1.5} aria-hidden /> Enlarge
-        </button>
-        <div className="h01-app" role="group" aria-label="Shift product, interactive">
-          <Suspense
-            fallback={
-              <div className="h01-app-loading" role="status" aria-label="Loading the Shift product">
-                <Loader2 size={24} strokeWidth={1.5} aria-hidden />
-              </div>
-            }
-          >
-            {large ? (
-              hero && <img src={hero.src} width={hero.width} height={hero.height} alt="" />
-            ) : (
-              <ShiftApp screen={screen} onScreen={setScreen} />
-            )}
-          </Suspense>
-        </div>
-        <dialog
-          ref={dialog}
-          className="h01-lightbox"
-          aria-label="Shift product, enlarged"
-          onClose={() => setLarge(false)}
-          onClick={(e) => e.target === e.currentTarget && dialog.current?.close()}
-        >
-          <button type="button" className="h01-lightbox-close" aria-label="Close" onClick={() => dialog.current?.close()}>
-            <X size={20} strokeWidth={1.5} aria-hidden />
-          </button>
-          {large && (
-            <div className="h01-app h01-app-large">
-              <Suspense fallback={null}>
-                <ShiftApp screen={screen} onScreen={setScreen} fill />
-              </Suspense>
-            </div>
-          )}
-        </dialog>
+        <LiveShift screen={screen} onScreen={setScreen} />
 
         <WorkTabs tabs={TABS} active={screen} onPick={setScreen} label="Shift screens" />
 
