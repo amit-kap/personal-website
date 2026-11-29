@@ -1,40 +1,46 @@
 {
-  "availability": "Available for new projects",
-  "headlineLines": [
-    "Senior",
-    "Product Designer"
+  "name": "Amit Kaplinsky",
+  "role": "A designer and a builder, based in Tel Aviv.",
+  "headline": {
+    "line": "AI gets you 80% of the way.",
+    "lead": "My 20% makes it",
+    "words": ["clear", "simple", "precise", "fast", "trusted", "sell", "stick", "scale", "enjoyable"]
+  },
+  "about": [
+    [
+      "I went from design school to advertising, then into cybersecurity, where I've spent the ",
+      { "text": "last twelve years", "to": "/cv" },
+      " designing products end to end, from the first idea to what ships."
+    ],
+    [
+      "I've designed security products from ",
+      { "text": "Check Point", "to": "/work/checkpoint" },
+      " to AI-native startups, including as founding designer at ",
+      { "text": "Veriti", "to": "/work/veriti" },
+      " and ",
+      { "text": "Shift", "to": "/work/shift" },
+      "."
+    ]
   ],
-  "headlineRotation": {
-    "Senior": ["Senior", "Solo", "Lead", "Principal", "Staff"],
-    "Product": ["Product", "AI", "Design", "Founding"],
-    "Designer": ["Designer", "Builder", "Engineer", "Manager"]
+  "latestCaseStudy": {
+    "title": "Designing for the supervisor",
+    "to": "/case-studies/designing-for-the-supervisor",
+    "description": "How risk analysts oversee AI agents at Shift"
   },
-  "supportingCopy": "Founding designer at Shift and Veriti. Twelve years designing security products, from Check Point to AI-native startups.",
-  "featured": {
-    "label": "Featured",
-    "slug": "shift",
-    "tagline": "AI-native third-party risk platform",
-    "role": "Founding Designer",
-    "years": "2024 - 2026"
+  "sideProjects": [
+    { "name": "Glaze", "peek": "glaze", "href": "https://glaze-studio.amitkap.com", "event": "side-project-glaze", "description": "Component library" },
+    { "name": "Monocle", "peek": "monocle", "href": "https://monocle.amitkap.com", "event": "side-project-monocle", "description": "Markdown editor" },
+    { "name": "Turntable", "description": "Record player for your Apple Music library", "status": "Coming soon" }
+  ],
+  "availability": "Available for new projects",
+  "closing": {
+    "text": "Building something that doesn't feel right yet?",
+    "cta": "Let's talk."
   },
-  "recentWork": {
-    "label": "Recent Work",
-    "outcomes": {
-      "onyxia-cyber": "CISO goals into owned, tracked tasks",
-      "veriti": "From known exposure to approved change",
-      "semperis": "A product language for prevention",
-      "checkpoint": "Twenty tabs into one security system"
-    },
-    "glow": {
-      "onyxia-cyber": ["#8a64c4", "#c9b3ef", "#6b4d96"],
-      "veriti": ["#fe596f", "#ffb0bb", "#7a3ef0"],
-      "semperis": ["#ef3842", "#f9a9ad", "#ea0182"],
-      "checkpoint": ["#ed0a5d", "#f89ab9", "#b3084a"]
-    }
-  },
-  "workWithMe": {
-    "label": "Work with me",
-    "text": "Building a complex B2B or AI product? This is how I'd work on it with your team.",
-    "cta": "See how"
-  }
+  "email": "amitka111@gmail.com",
+  "social": [
+    { "label": "LinkedIn", "href": "https://www.linkedin.com/in/amitkaplinsky" },
+    { "label": "X", "href": "https://x.com/Amitka111" },
+    { "label": "GitHub", "href": "https://github.com/amit-kap" }
+  ]
 }
