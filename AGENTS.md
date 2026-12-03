@@ -1,5 +1,7 @@
 # Personal website: rules for agents
 
+Verify: `npm run lint && npm test && npm run build`
+
 This project follows the Projects develop flow (`~/Personal/Projects/_process/develop.md`) as a product in the iterate phase, version 1.0.
 
 ## Start of every session
