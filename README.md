@@ -32,4 +32,4 @@ The site serves from the domain root, so the Vite base path is `/`. The build em
 
 ## Analytics
 
-Umami Cloud counts visits and contact-link clicks (`data-umami-event` attributes). Cloudflare Web Analytics adds Core Web Vitals. See [CHANGELOG.md](CHANGELOG.md) for the event list, Cloudflare settings made outside the repo, and pending setup.
+Umami Cloud counts visits and contact-link clicks (`data-umami-event` attributes). Cloudflare Web Analytics adds Core Web Vitals. See [changelog.md](changelog.md) for the event list, Cloudflare settings made outside the repo, and pending setup.

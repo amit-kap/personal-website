@@ -1,0 +1,71 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>LinkedIn banner</title>
+<style>
+@font-face { font-family: "Inter Variable"; src: url("../../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; }
+html, body { margin: 0; background: #e8e8e6; }
+body { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; padding: 24px 0; box-sizing: border-box; }
+.label { align-self: center; width: 1584px; }
+/* LinkedIn cover: 1584 x 396. The profile photo covers the lower left, so the screen wall sits there and the text on the right. */
+.banner {
+  --bg: #ffffff; --text: #000000; --accent: #F04A00; --tile: #f4f4f2; --hair: rgb(0 0 0 / .08);
+  position: relative; width: 1584px; height: 396px; overflow: hidden; clip-path: inset(0); isolation: isolate; background: var(--bg);
+  font-family: "Inter Variable", Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased; color: var(--text);
+}
+.banner.dark { --bg: #111111; --text: #f2f2f0; --tile: #1c1c1c; --hair: rgb(255 255 255 / .1); }
+.wall { position: absolute; inset: -70% -20% -70% -8%; display: flex; gap: 24px;
+  transform: perspective(1600px) rotateX(26deg) rotateY(-22deg) rotate(12deg); transform-origin: 50% 40%; translate: -120px 0; filter: blur(1.5px); }
+.col { flex: 1 1 0; display: flex; flex-direction: column; gap: 24px; }
+.col:nth-child(2n) { margin-top: -180px; }
+.tile { aspect-ratio: 16 / 10; border-radius: 8px; overflow: hidden; background: var(--tile); box-shadow: 0 0 0 1px var(--hair); }
+.tile img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 0 0; filter: grayscale(1); opacity: .5; }
+.shade { position: absolute; inset: 0; background: linear-gradient(90deg, color-mix(in srgb, var(--bg) 25%, transparent) 0, color-mix(in srgb, var(--bg) 35%, transparent) 80px, color-mix(in srgb, var(--bg) 58%, transparent) 340px, color-mix(in srgb, var(--bg) 82%, transparent) 580px, color-mix(in srgb, var(--bg) 95%, transparent) 780px, var(--bg) 940px); }
+.copy { position: absolute; left: 860px; top: 50%; translate: 0 -50%; }
+.copy img { display: block; width: 56px; height: auto; margin-bottom: 24px; }
+h1 { margin: 0; font-size: 36px; line-height: 44px; font-weight: 400; letter-spacing: 0; white-space: nowrap; }
+h1 span { display: block; }
+h1 b { font-weight: 600; }
+.caret { display: inline-block; width: 16px; height: .73em; margin-left: 4px; background: var(--accent); vertical-align: baseline; }
+.label { font: 14px/18px system-ui; color: #888; margin: 24px 0 8px; }
+</style>
+</head>
+<body>
+<p class="label">Light</p>
+<div class="banner" id="light"></div>
+<p class="label">Dark</p>
+<div class="banner dark" id="dark"></div>
+<script>
+const W = '../../public/home01/wall/';
+const cols = [
+  ['checkpoint-03-summary','shift-04-vendor-access-graph','veriti-06','shift-01-shift-dashboard'],
+  ['veriti-07','checkpoint-01-details','shift-06-integrations-grid','veriti-05'],
+  ['veriti-05','shift-02-inventory-vendors-page','checkpoint-05-dashboard','veriti-03'],
+  ['checkpoint-01-details','veriti-04','checkpoint-04-timeline','veriti-06'],
+  ['veriti-02','checkpoint-03-summary','veriti-05','checkpoint-06-mainPage'],
+  ['shift-05-threat-center','veriti-03','shift-02-inventory-vendors-page','checkpoint-05-dashboard'],
+  ['shift-01-shift-dashboard','veriti-07','shift-04-vendor-access-graph','shift-07-assessment-flow-1'],
+  ['shift-06-integrations-grid','veriti-02','shift-05-threat-center','veriti-04'],
+];
+const html = `
+  <div class="wall">${cols.map(c => `<div class="col">${[...c, ...c].map(f => `<div class="tile"><img src="${W}${f}-tile.webp"></div>`).join('')}</div>`).join('')}</div>
+  <div class="shade"></div>
+  <div class="copy">
+    <img src="../../public/home01/ak-logo.svg" alt="">
+    <h1><span>AI gets you 80% of the way.</span><b>My 20% makes it enjoyable<i class="caret"></i></b></h1>
+  </div>`;
+document.getElementById('light').innerHTML = html;
+document.getElementById('dark').innerHTML = html;
+</script>
+</body>
+</html>
+<script>
+/* Export mode: banner.html#light or #dark shows one banner alone at 0,0, for a 1584x396 screenshot. */
+const only = location.hash.slice(1);
+if (only) {
+  document.querySelectorAll('.label').forEach(l => l.remove());
+  document.querySelectorAll('.banner').forEach(b => { if (b.id !== only) b.remove(); });
+  document.body.style.cssText = 'display:block;min-height:0;padding:0;margin:0';
+}
+</script>

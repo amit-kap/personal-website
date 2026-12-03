@@ -1,10 +1,53 @@
-# Changelog
+# Personal website: changelog
+Finished work and settings made outside the repo, newest first. Agents add to it and search it; they never read it whole. New lines go under **Unreleased** in one line each (develop.md I4).
 
-Changes to amitkap.com, including settings made outside the repo (Cloudflare, Umami, Google) that the code alone does not show. Newest first.
+## Unreleased
 
-## Pending
+## 1.0 (2026-12-03)
 
-- [ ] **Weekly site-suggestion job.** Once there are a few weeks of Umami and Search Console data (from mid-November 2026), add a scheduled GitHub Actions job that reads both and opens one data-backed suggestion as a GitHub issue.
+- Version set to 1.0; the site follows the Projects develop flow.
+
+## 2026-11-29 — Use-case structure and llms home copy
+
+- Merged `use-case-structure`. #32
+- Merged `llms-home-copy`. #33
+
+## 2026-11-25 — Home polish
+
+- Home: load-in sequence and pill hover. #31
+- Merged `minor-fixes`. #30
+
+## 2026-11-24 — Deploy prep and post-deploy
+
+- Merged `post-deploy`. #29
+- Merged `deploy-prep`. #28
+
+## 2026-11-19 — Home versions
+
+- Merged `anti-slop-home-versions`. #26
+
+## 2026-11-10 — Shift deck
+
+- Matched slide 5 to the way-in layout and tightened the cover title. #25
+
+## 2026-11-09 — Shift assessments flow and deck
+
+- Merged `deck-problem-slide-rewrite`. #24
+- Merged `fix-shift-ui-assessments-flow`. #23
+- Merged `agentic-assessments-deck`. #22
+- Merged `fix-assessments-ui-flow`. #21
+
+## 2026-11-05 — Shift film
+
+- Removed a stray background test image.
+- Serve the Shift film under a new filename so cached copies of the old one are bypassed.
+- Shipped the new 40s Shift film.
+- Merged branch `shift-film-captions`.
+
+## 2026-11-03 — Shift prototypes and work pages
+
+- Merged `align-work-pages`. #20
+- Merged `shift-prototypes`. #19
 
 ## 2026-10-27 — Google Search Console
 
