@@ -8,10 +8,12 @@ Key: item IDs are a group letter and a number. `A` = Analytics and insight. `S` 
 
 ## Open items
 ### A: Analytics and insight
-- [ ] **A1** `feat` Weekly site-suggestion job. Once there are a few weeks of Umami and Search Console data (from mid-November 2026), add a scheduled GitHub Actions job that reads both and opens one data-backed suggestion as a GitHub issue.
+- [ ] **A1** `feat` Weekly data-backed site suggestion job
+  Weekly site-suggestion job. Once there are a few weeks of Umami and Search Console data (from mid-November 2026), add a scheduled GitHub Actions job that reads both and opens one data-backed suggestion as a GitHub issue.
 
 ### S: Site
-- [ ] **S1** `feat` Show "v1.0 (build N)" in the footer. The build number is the count of commits on `main`, computed at build time (develop.md section 6).
+- [ ] **S1** `feat` Show version and build number in footer
+  Show "v1.0 (build N)" in the footer. The build number is the count of commits on `main`, computed at build time (develop.md section 6).
 
 ## Parked
 (none)
