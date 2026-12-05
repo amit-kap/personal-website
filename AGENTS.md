@@ -20,7 +20,7 @@ A change in behaviour updates `prd.md` in the same PR. A technical choice the pr
 
 ## Libraries
 
-Uses Glaze (`@amit-kap/glaze`). A gap, bug or missing token goes to Glaze's backlog as develop.md section 11 says, starting with `(from Personal website)`. Never change Glaze's code here.
+Uses Glaze (`@amit-kap/glaze`). A gap, bug or missing token goes to Glaze's backlog as develop.md section 11 says, starting with `(from Personal website)`, committed and pushed to Glaze's `main` at once (develop.md section 11). Never change Glaze's code here.
 
 ## Hard rules
 
