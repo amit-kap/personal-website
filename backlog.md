@@ -13,7 +13,7 @@ Key: item IDs are a group letter and a number. `A` = Analytics and insight. `S` 
 
 ### S: Site
 - [ ] **S1** `feat` Show version and build number in footer
-  Show "v1.0 (build N)" in the footer. The build number is the count of commits on `main`, computed at build time (develop.md section 6).
+  Show "v1.0 (build N)" in the footer. The build number is the count of commits on `main`, computed at build time (`_process/develop.md` section 3).
 
 ## Parked
 (none)
