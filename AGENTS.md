@@ -2,25 +2,11 @@
 
 Verify: `npm run lint && npm test && npm run build`
 
-This project follows the Projects develop flow (`~/Personal/Projects/_process/develop.md`) as a product in the iterate phase, version 1.0.
-
-## Start of every session
-
-1. Read this file, the concept header in `concept.md`, and `backlog.md`.
-2. Triage the Inbox in `backlog.md` if it has new lines (develop.md I2).
-3. Never read `changelog.md` or `decisions.md` whole. Search them for the ID or number you need.
-
-A change in behaviour updates `prd.md` in the same PR. A technical choice the prd does not settle gets a numbered entry in `decisions.md`. `plan.md` is frozen.
-
-## End of every session
-
-1. Update the concept header in `concept.md`: `next`, `open`, `version`, `updated`.
-2. Add any new finding to the `backlog.md` Inbox rather than doing it now.
-3. For a finished item, remove it from `backlog.md` and add one line under **Unreleased** in `changelog.md`.
+Follows `~/Personal/Projects/_process/develop.md`. `plan.md` is frozen.
 
 ## Libraries
 
-Uses Glaze (`@amit-kap/glaze`). A gap, bug or missing token goes to Glaze's backlog as develop.md section 11 says, starting with `(from Personal website)`, committed and pushed to Glaze's `main` at once (develop.md section 11). Never change Glaze's code here.
+Uses Glaze (`@amit-kap/glaze`). A gap, bug or missing token goes to Glaze's backlog, starting with `(from Personal website)`, as `~/Personal/Projects/_process/develop.md` says under "Projects that use another project". Never change Glaze's code here.
 
 ## Hard rules
 
@@ -34,11 +20,11 @@ Uses Glaze (`@amit-kap/glaze`). A gap, bug or missing token goes to Glaze's back
 8. Every new contact link gets its `data-umami-event` attribute.
 9. Prerender writes `<route>.html`, never `<route>/index.html`.
 10. `public/_headers` keeps `*.pages.dev` as `noindex`. `public/_redirects` keeps only the legacy `/writing` redirect.
-11. Merges into `main` are squash merges, one item per branch and PR.
+11. A change in behaviour updates `prd.md` in the same change. A technical choice the prd does not settle gets a numbered entry in `decisions.md`.
 
 ## Verify
 
-Run all three. Done means all pass and the change was run and seen to work.
+Run all three, and run the change to see it work.
 
 1. `npm run lint`
 2. `npm test`

@@ -1,8 +1,6 @@
 ---
 name: Personal website
 status: develop
-kind: product
-phase: iterate
 version: 1.0
 open: 2
 track: personal
