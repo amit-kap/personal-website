@@ -28,7 +28,7 @@
     "description": "How risk analysts oversee AI agents at Shift"
   },
   "sideProjects": [
-    { "name": "Glaze", "peek": "glaze", "href": "https://glaze-studio.amitkap.com", "event": "side-project-glaze", "description": "Component library" },
+    { "name": "Glaze", "peek": "glaze", "href": "https://glaze.amitkap.com", "event": "side-project-glaze", "description": "Component library" },
     { "name": "Monocle", "peek": "monocle", "href": "https://monocle.amitkap.com", "event": "side-project-monocle", "description": "Markdown editor" },
     { "name": "Record Player", "peek": "record-player", "href": "https://record-player.amitkap.com", "event": "side-project-record-player", "description": "Record player for your Apple Music library" }
   ],

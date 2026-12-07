@@ -23,7 +23,7 @@
 
 ## Side projects
 
-- [Glaze](https://glaze-studio.amitkap.com): Component library
+- [Glaze](https://glaze.amitkap.com): Component library
 - [Monocle](https://monocle.amitkap.com): Markdown editor
 - [Record Player](https://record-player.amitkap.com): Record player for your Apple Music library
 
