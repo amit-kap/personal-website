@@ -25,7 +25,7 @@
 
 - [Glaze](https://glaze-studio.amitkap.com): Component library
 - [Monocle](https://monocle.amitkap.com): Markdown editor
-- Turntable: Record player for your Apple Music library (coming soon)
+- [Record Player](https://record-player.amitkap.com): Record player for your Apple Music library
 
 ## About this portfolio
 

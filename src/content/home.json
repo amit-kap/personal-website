@@ -30,7 +30,7 @@
   "sideProjects": [
     { "name": "Glaze", "peek": "glaze", "href": "https://glaze-studio.amitkap.com", "event": "side-project-glaze", "description": "Component library" },
     { "name": "Monocle", "peek": "monocle", "href": "https://monocle.amitkap.com", "event": "side-project-monocle", "description": "Markdown editor" },
-    { "name": "Turntable", "description": "Record player for your Apple Music library", "status": "Coming soon" }
+    { "name": "Record Player", "peek": "record-player", "href": "https://record-player.amitkap.com", "event": "side-project-record-player", "description": "Record player for your Apple Music library" }
   ],
   "availability": "Available for new projects",
   "closing": {
