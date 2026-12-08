@@ -1,6 +1,7 @@
 import { lazy, Suspense, useRef, useState } from 'react'
 import { Loader2, Maximize2, X } from 'lucide-react'
 import { getWorkBySlug } from '@/lib/content'
+import { useHydrated } from '@/lib/useHydrated'
 
 // The live Shift app loads on demand; a loader in a frame of the same shape stands in until it does, then the app fades in.
 const ShiftApp = lazy(() => import('@/shift-ui/prototypes/ShiftAppPrototype'))
@@ -19,6 +20,13 @@ export default function LiveShift({
   const dialog = useRef<HTMLDialogElement>(null)
   const [large, setLarge] = useState(false)
   const hero = getWorkBySlug('shift')?.heroImage
+  // The prerendered page shows the loader; the app itself only loads in the browser.
+  const hydrated = useHydrated()
+  const loading = (
+    <div className="h01-app-loading" role="status" aria-label="Loading the Shift product">
+      <Loader2 size={24} strokeWidth={1.5} aria-hidden />
+    </div>
+  )
 
   const enlarge = (
     <button
@@ -45,19 +53,17 @@ export default function LiveShift({
         enlarge
       )}
       <div className="h01-app" role="group" aria-label="Shift product, interactive">
-        <Suspense
-          fallback={
-            <div className="h01-app-loading" role="status" aria-label="Loading the Shift product">
-              <Loader2 size={24} strokeWidth={1.5} aria-hidden />
-            </div>
-          }
-        >
-          {large ? (
-            hero && <img src={hero.src} width={hero.width} height={hero.height} alt="" />
-          ) : (
-            <ShiftApp screen={screen} onScreen={onScreen} />
-          )}
-        </Suspense>
+        {hydrated ? (
+          <Suspense fallback={loading}>
+            {large ? (
+              hero && <img src={hero.src} width={hero.width} height={hero.height} alt="" />
+            ) : (
+              <ShiftApp screen={screen} onScreen={onScreen} />
+            )}
+          </Suspense>
+        ) : (
+          loading
+        )}
       </div>
       <dialog
         ref={dialog}

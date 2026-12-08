@@ -5,8 +5,10 @@
 
 type Media = HTMLImageElement | HTMLVideoElement
 
+/* Settled means loaded or failed. Prerendered pages can finish (or fail) an image before the loader starts, and its
+   load or error event has already fired, so a failed one must count as settled too or it would shimmer for ever. */
 const ready = (el: Media) =>
-  el instanceof HTMLImageElement ? el.complete && el.naturalWidth > 0 : el.readyState >= 2 // HAVE_CURRENT_DATA
+  el instanceof HTMLImageElement ? el.complete : el.readyState >= 2 || el.error !== null // HAVE_CURRENT_DATA
 
 const skip = (el: Media) => {
   const src = el.getAttribute('src') ?? ''
