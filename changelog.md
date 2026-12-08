@@ -3,6 +3,10 @@ Finished work and settings made outside the repo, newest first. Agents add to it
 
 ## Unreleased
 
+- **Umami covers the subdomains (outside the repo).** The free plan allows one website, so glaze, monocle and record-player.amitkap.com use the amitkap.com website ID, each with `data-domains` set to its own host. Filter by hostname in Umami to see one site.
+- **Search Console sitemaps (outside the repo).** Submitted under the `amitkap.com` Domain property: glaze, monocle and record-player `sitemap.xml`, all read with status Success. Indexing requested for the glaze and record-player home pages.
+- **Cloudflare redirect `glaze-studio.amitkap.com` (outside the repo).** A proxied DNS record (`A 192.0.2.1`, a placeholder) and the redirect rule "Redirect glaze-studio to glaze": `https://glaze-studio.amitkap.com/*` → `https://glaze.amitkap.com/${1}`, 301, query string kept. Google had chosen the retired host as the canonical for glaze.amitkap.com; keep both until Search Console shows glaze.amitkap.com as indexed.
+
 ## 1.0 (2026-12-03)
 
 - Version set to 1.0; the site follows the Projects develop flow.
