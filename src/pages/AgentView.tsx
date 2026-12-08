@@ -9,9 +9,14 @@ import { getAllCaseStudies, type ContentImage } from '@/lib/content'
 
 const base = import.meta.env.BASE_URL
 
-/* llms-full.txt keeps the case studies' image references as their source filenames (vanta.webp), which have no URL of
-   their own: Vite fingerprints them. Look each one up among the case studies' images to show the built file. */
-const imagesByName = new Map<string, ContentImage>(getAllCaseStudies().flatMap((s) => Object.entries(s.bodyImages)))
+/* The case-study images in llms-full.txt: source filenames (vanta.webp) in public/, which the dev server fetches, and
+   built URLs (https://amitkap.com/assets/vanta-….webp) once the prerender has rewritten it. Either finds the image. */
+const images = getAllCaseStudies().flatMap((s) => Object.entries(s.bodyImages))
+const imagesByName = new Map<string, ContentImage>([...images, ...images.map(([, image]) => [image.src, image] as [string, ContentImage])])
+const findImage = (src: string) => {
+  const path = src.replace(/^https?:\/\/[^/]+/, '')
+  return imagesByName.get(path) ?? imagesByName.get(decodeURIComponent(path)) // built URLs stay encoded, filenames don't
+}
 
 /* The agent view: the site as plain, machine-readable text (llms-full.txt), in the new pages' column. */
 export default function AgentView() {
@@ -51,7 +56,7 @@ export default function AgentView() {
               remarkPlugins={[remarkGfm]}
               components={{
                 img: ({ src = '', alt }) => {
-                  const image = imagesByName.get(decodeURIComponent(src))
+                  const image = findImage(src)
                   if (!image) return null
                   return <img src={image.src} width={image.width} height={image.height} alt={alt ?? ''} loading="lazy" />
                 },

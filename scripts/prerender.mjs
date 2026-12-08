@@ -23,10 +23,22 @@ await build({
     rollupOptions: { output: { entryFileNames: 'entry-server.mjs' } },
   },
 })
-const { render, setServerAgentText } = await import(pathToFileURL(join(ssrOut, 'entry-server.mjs')).href)
+const { render, setServerAgentText, caseStudyImageUrls } = await import(pathToFileURL(join(ssrOut, 'entry-server.mjs')).href)
 
-const agentText = existsSync(join(dist, 'llms-full.txt')) ? readFileSync(join(dist, 'llms-full.txt'), 'utf8') : ''
-if (!agentText) throw new Error('dist/llms-full.txt is missing: run npm run llms before the prerender')
+/* llms-full.txt is generated before Vite runs, so its case-study images are still source filenames (vanta.webp), which
+   have no URL. Point each one at its built, fingerprinted file, so an agent reading the file can open the images. */
+const llmsFull = join(dist, 'llms-full.txt')
+const rawAgentText = existsSync(llmsFull) ? readFileSync(llmsFull, 'utf8') : ''
+if (!rawAgentText) throw new Error('dist/llms-full.txt is missing: run npm run llms before the prerender')
+const imageUrls = caseStudyImageUrls()
+const agentText = rawAgentText.replace(/(!\[[^\]]*\]\()(<[^>]+>|[^)\s]+)\)/g, (match, head, target) => {
+  const name = target.replace(/^<|>$/g, '')
+  if (/^(https?:)?\//.test(name)) return match
+  const url = imageUrls[name]
+  if (!url) throw new Error(`llms-full.txt: no built image for ${name}`)
+  return `${head}${SITE_URL}${url})`
+})
+writeFileSync(llmsFull, agentText)
 setServerAgentText(agentText)
 
 function escapeHtml(value) {
