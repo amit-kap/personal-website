@@ -55,7 +55,7 @@ Case studies and work:
 Agents and search:
 
 - `llms` file generated at build from the content, including `src/content/home.json`.
-- Static HTML per route with complete metadata (title, description, type, canonical URL), for example `/cv` is `cv.html`.
+- Static HTML per route with complete metadata (title, description, type, canonical URL) and the page's full content, so crawlers that don't run JavaScript read the whole page. For example `/cv` is `cv.html`.
 - A real 404 page for unknown paths.
 - `sitemap.xml`, generated at build and submitted to Google Search Console.
 
@@ -85,7 +85,7 @@ See `backlog.md`.
 ## Acceptance criteria
 
 1. `npm run lint`, `npm test` and `npm run build` pass.
-2. Every route from `scripts/site-routes.mjs` gets a static HTML file at `<route>.html` with complete metadata. No route returns a trailing-slash redirect.
+2. Every route from `scripts/site-routes.mjs` gets a static HTML file at `<route>.html` with complete metadata and its page content in `#root`, which hydrates without mismatch warnings. No route returns a trailing-slash redirect.
 3. An unknown path returns a real 404 with the "Page not found" metadata, marked `noIndex`.
 4. `*.pages.dev` hostnames send `X-Robots-Tag: noindex` (`public/_headers`). `amitkap.com` does not.
 5. `sitemap.xml` lists the public routes and is served at `https://amitkap.com/sitemap.xml`.

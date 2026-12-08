@@ -4,15 +4,18 @@ import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import './home01.css'
 import SiteFooter from './SiteFooter'
+import { initialAgentText } from '@/lib/agentText'
 
 const base = import.meta.env.BASE_URL
 
 /* The agent view: the site as plain, machine-readable text (llms-full.txt), in the new pages' column. */
 export default function AgentView() {
-  const [text, setText] = useState('')
+  const [text, setText] = useState(initialAgentText)
   const [failed, setFailed] = useState(false)
+  const prerendered = text !== ''
 
   useEffect(() => {
+    if (prerendered) return
     let active = true
     fetch(`${base}llms-full.txt`)
       .then((r) => {
@@ -24,7 +27,7 @@ export default function AgentView() {
     return () => {
       active = false
     }
-  }, [])
+  }, [prerendered])
 
   return (
     <div className="h01 h01-placeholder">

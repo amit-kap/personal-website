@@ -7,6 +7,7 @@ import './home01.css'
 import SiteFooter from './SiteFooter'
 import LiveShift from './LiveShift'
 import { getCaseStudyBySlug } from '@/lib/content'
+import { useHydrated } from '@/lib/useHydrated'
 
 const base = import.meta.env.BASE_URL
 
@@ -32,7 +33,10 @@ export default function CaseStudy() {
   const { slug = '' } = useParams()
   const study = getCaseStudyBySlug(slug)
   const corner = useRef<HTMLAnchorElement>(null)
-  const [size, setSize] = useState<ReadSize>(readSize)
+  // The saved size is read only after hydration, so the prerendered page (always large) and the first client render agree.
+  const hydrated = useHydrated()
+  const [picked, setSize] = useState<ReadSize | null>(null)
+  const size = picked ?? (hydrated ? readSize() : 'large')
   const [screen, setScreen] = useState('Assessment Center')
   const pickSize = (next: ReadSize) => {
     try {

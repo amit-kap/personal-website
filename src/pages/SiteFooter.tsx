@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { Bot, Moon, Sun, User } from 'lucide-react'
+import { useHydrated } from '@/lib/useHydrated'
 
 /* The small footer at the end of the new pages: name, local time in Tel Aviv,
    the human / agent view switch and the light / dark switch. */
@@ -51,7 +52,8 @@ function readTheme(): Theme {
 }
 
 function useTheme() {
-  const [theme, setTheme] = useState<Theme>(readTheme)
+  // The prerender has no browser to ask, so it starts dark and shows neither switch as on (see SiteFooter).
+  const [theme, setTheme] = useState<Theme>(() => (typeof window === 'undefined' ? 'dark' : readTheme()))
   useEffect(() => {
     document.documentElement.dataset.theme = theme
   }, [theme])
@@ -80,8 +82,11 @@ function useTheme() {
 }
 
 export default function SiteFooter() {
+  // The prerendered HTML can't know the visitor's time or theme, so both fill in right after hydration.
+  const hydrated = useHydrated()
   const time = useTelAvivTime()
-  const { theme, setTheme } = useTheme()
+  const { theme: current, setTheme } = useTheme()
+  const theme = hydrated ? current : null
   const agent = useLocation().pathname === '/agent'
 
   return (
@@ -105,7 +110,7 @@ export default function SiteFooter() {
         </button>
       </div>
       <span>
-        Tel Aviv · <time>{time}</time>
+        Tel Aviv · <time>{hydrated ? time : ''}</time>
       </span>
     </footer>
   )

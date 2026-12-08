@@ -1,12 +1,33 @@
-/* Writes a complete, route-specific <head> into static HTML after Vite builds.
-   Cloudflare Pages can then serve each route to crawlers without waiting for
-   client-side React. The body stays the same app shell and hydrates normally. */
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+/* Writes every route to static HTML after Vite builds: a route-specific <head> and the page's React markup inside
+   #root, which main.tsx then hydrates. Crawlers that don't run JavaScript (GPTBot, ClaudeBot, PerplexityBot) read the
+   whole page, and Cloudflare Pages serves each route without waiting for client-side React.
+   The markup comes from src/entry-server.tsx, built here with Vite's SSR build so it shares the app's config,
+   the virtual:content plugin and the fingerprinted asset URLs of the client build. */
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
+import { pathToFileURL } from 'node:url'
+import { build } from 'vite'
 import { getSiteRoutes, notFoundMetadata, OG_IMAGE, SITE_URL } from './site-routes.mjs'
 
 const dist = join(process.cwd(), 'dist')
+const ssrOut = join(process.cwd(), 'node_modules/.cache/prerender')
 const template = readFileSync(join(dist, 'index.html'), 'utf8')
+
+await build({
+  logLevel: 'warn',
+  build: {
+    ssr: 'src/entry-server.tsx',
+    outDir: ssrOut,
+    emptyOutDir: true,
+    copyPublicDir: false,
+    rollupOptions: { output: { entryFileNames: 'entry-server.mjs' } },
+  },
+})
+const { render, setServerAgentText } = await import(pathToFileURL(join(ssrOut, 'entry-server.mjs')).href)
+
+const agentText = existsSync(join(dist, 'llms-full.txt')) ? readFileSync(join(dist, 'llms-full.txt'), 'utf8') : ''
+if (!agentText) throw new Error('dist/llms-full.txt is missing: run npm run llms before the prerender')
+setServerAgentText(agentText)
 
 function escapeHtml(value) {
   return String(value)
@@ -40,11 +61,27 @@ function metadataBlock({ fullTitle, title, description, type, url, noIndex = fal
     <!-- seo:end -->`
 }
 
-function withMetadata(metadata) {
+function withMetadata(metadata, page = template) {
   const block = metadataBlock(metadata)
-  const result = template.replace(/<!-- seo:start -->[\s\S]*?<!-- seo:end -->/, block)
-  if (result === template) throw new Error('Missing SEO markers in index.html')
+  const result = page.replace(/<!-- seo:start -->[\s\S]*?<!-- seo:end -->/, block)
+  if (result === page) throw new Error('Missing SEO markers in index.html')
   return result
+}
+
+/* The agent view hydrates with the same text it was rendered with. JSON with < escaped can't close the script early. */
+function agentSource() {
+  const json = JSON.stringify(agentText).replaceAll('<', '\\u003c')
+  return `<script type="application/json" id="agent-source">${json}</script>`
+}
+
+function withBody(path) {
+  const markup = render(path)
+  // A Suspense boundary that suspended on the server would be thrown away and re-rendered on the client.
+  if (markup.includes('<!--$!-->')) throw new Error(`${path}: a Suspense boundary did not finish on the server`)
+  const shell = '<div id="root"></div>'
+  if (!template.includes(shell)) throw new Error('Missing <div id="root"></div> in index.html')
+  const extra = path === '/agent' ? agentSource() : ''
+  return template.replace(shell, () => `<div id="root">${markup}</div>${extra}`)
 }
 
 /* Write /about as about.html, not about/index.html. Pages serves a .html file at
@@ -53,12 +90,14 @@ function withMetadata(metadata) {
 for (const route of getSiteRoutes()) {
   const output = route.path === '/' ? join(dist, 'index.html') : join(dist, `${route.path.slice(1)}.html`)
   mkdirSync(dirname(output), { recursive: true })
-  writeFileSync(output, withMetadata(route))
+  writeFileSync(output, withMetadata(route, withBody(route.path)))
 }
 
+/* The 404 page stays an empty shell: the app renders it in the browser and sends the visitor home. */
 writeFileSync(
   join(dist, '404.html'),
   withMetadata({ ...notFoundMetadata, url: `${SITE_URL}/404` }),
 )
 
-console.log(`Prerendered ${getSiteRoutes().length} routes and a 404 page`)
+rmSync(ssrOut, { recursive: true, force: true })
+console.log(`Prerendered ${getSiteRoutes().length} routes with their content and a 404 page`)
