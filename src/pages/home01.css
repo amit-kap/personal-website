@@ -308,6 +308,7 @@ html[data-theme='dark']:has(.h01), html[data-theme='dark'] body:has(.h01) { back
 .h01-md a, .h01-role a { color: var(--h01-accent); text-decoration: none; }
 .h01-md a:hover, .h01-role a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .h01-md code { font-size: 13px; }
+.h01-md img { display: block; max-width: 100%; height: auto; margin: 8px 0; }
 
 @media (max-width: 900px) {
   .h01-footer { padding: 0 16px; gap: 12px; }

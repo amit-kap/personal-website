@@ -5,8 +5,13 @@ import remarkGfm from 'remark-gfm'
 import './home01.css'
 import SiteFooter from './SiteFooter'
 import { initialAgentText } from '@/lib/agentText'
+import { getAllCaseStudies, type ContentImage } from '@/lib/content'
 
 const base = import.meta.env.BASE_URL
+
+/* llms-full.txt keeps the case studies' image references as their source filenames (vanta.webp), which have no URL of
+   their own: Vite fingerprints them. Look each one up among the case studies' images to show the built file. */
+const imagesByName = new Map<string, ContentImage>(getAllCaseStudies().flatMap((s) => Object.entries(s.bodyImages)))
 
 /* The agent view: the site as plain, machine-readable text (llms-full.txt), in the new pages' column. */
 export default function AgentView() {
@@ -41,7 +46,20 @@ export default function AgentView() {
           The site as plain text for AI agents. Also at <a href={`${base}llms-full.txt`}>llms-full.txt</a>.
         </p>
         <article className="h01-md">
-          {failed ? <p>The text could not be loaded.</p> : <ReactMarkdown remarkPlugins={[remarkGfm]}>{text}</ReactMarkdown>}
+          {failed ? <p>The text could not be loaded.</p> : (
+            <ReactMarkdown
+              remarkPlugins={[remarkGfm]}
+              components={{
+                img: ({ src = '', alt }) => {
+                  const image = imagesByName.get(decodeURIComponent(src))
+                  if (!image) return null
+                  return <img src={image.src} width={image.width} height={image.height} alt={alt ?? ''} loading="lazy" />
+                },
+              }}
+            >
+              {text}
+            </ReactMarkdown>
+          )}
         </article>
         <SiteFooter />
       </main>
