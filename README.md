@@ -1,15 +1,16 @@
-# Amit Kaplinsky — Product Design Portfolio
+# Personal website
 
-A React and Vite portfolio for Amit Kaplinsky’s security-product work, case studies, and CV.
+> For people hiring or working with me: my product design portfolio at amitkap.com, with case studies, writing and my CV.
 
-## Development
+The old README, with the content layout, deploy details and analytics, is in `docs/guide.md`.
+
+## Run
 
 ```bash
-npm ci
 npm run dev
 ```
 
-## Quality checks
+Checks:
 
 ```bash
 npm run lint
@@ -17,19 +18,22 @@ npm test
 npm run build
 ```
 
-## Content
+Other commands:
 
-- `src/content/cv.md` is the single source for the CV and workplace metadata.
-- `src/content/experience/<slug>/work.md` provides each product story’s card copy and ordering.
-- `src/content/writing/<slug>/index.md` provides each article and its cover reference.
-- The production asset manifests live in `src/lib/content.ts`; only assets referenced there are included in the build.
+1. `npm run preview` serves the build.
+2. `npm run test:watch` runs the tests as you edit.
+3. `npm run llms`, `npm run sitemap` and `npm run prerender` run one build step.
+4. `npm run cv:pdf` builds the CV PDF.
+5. `npm run deck:shift` runs `scripts/build-shift-embed.mjs`.
 
-## Deployment
+`npm run build` runs `llms`, `sitemap`, `tsc -b`, `vite build`, then `prerender`.
 
-The site is on Cloudflare Pages at [amitkap.com](https://amitkap.com), built with `npm run build` and served from `dist`. Pushing to `main` deploys automatically; the build is configured in the Cloudflare dashboard rather than in a workflow file.
+## Install
 
-The site serves from the domain root, so the Vite base path is `/`. The build emits a static HTML file with complete metadata for every public route (`/about` → `about.html`, so Pages serves it without a trailing-slash redirect) and returns a real 404 for unknown paths. `public/_redirects` only retains the legacy `/writing` redirect, and `public/_headers` marks `*.pages.dev` hostnames `noindex`.
+```bash
+npm ci
+```
 
-## Analytics
+## Deploy
 
-Umami Cloud counts visits and contact-link clicks (`data-umami-event` attributes). Cloudflare Web Analytics adds Core Web Vitals. See [changelog.md](changelog.md) for the event list, Cloudflare settings made outside the repo, and pending setup.
+Pushing to `main` deploys through Cloudflare Pages, which builds `npm run build` and serves `dist`. The build is configured in the Cloudflare dashboard, not in a workflow file. The site is live at https://amitkap.com.
