@@ -4,8 +4,13 @@
 # The blog index is hidden for now; articles link back to their work pages.
 /blog  /  302
 # Retired pages: the About and Work with me pages, and the work pages for
-# companies now covered only on the CV (/cv is its own page again).
+# companies now covered only on the CV (/cv is its own page again). Google also
+# has the trailing-slash versions, which need their own lines.
 /about  /  301
+/about/  /  301
 /work-with-me  /  301
+/work-with-me/  /  301
 /work/onyxia-cyber  /cv  301
+/work/onyxia-cyber/  /cv  301
 /work/semperis  /cv  301
+/work/semperis/  /cv  301
