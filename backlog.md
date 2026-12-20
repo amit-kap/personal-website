@@ -4,12 +4,6 @@
 
 ## Open items
 
-- **T4** `bug` **Contact clicks are not tracked**
-
-  The 2026-11-19 rebuild dropped the Umami events from the contact links on Home and the CV, so no contact click has been counted since.
-
-  Done when: a test proves that every contact link on Home and the CV carries its event.
-
 - **T5** `bug` **Retired links with a slash return 404**
 
   Google still visits `/about/`, `/work/onyxia-cyber/` and `/work/semperis/`, and the redirects only cover the versions without a trailing slash.

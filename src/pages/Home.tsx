@@ -224,14 +224,15 @@ export default function Home() {
         </p>
 
         <p className="h01-closing">
-          {home.closing.text} <a href={`mailto:${home.email}`}>{home.closing.cta}</a>
+          {home.closing.text} <a href={`mailto:${home.email}`} data-umami-event="contact-email" data-umami-event-location="home-closing">{home.closing.cta}</a>
         </p>
 
         <div className="h01-actions">
-          <a className="h01-link h01-pill" href={`mailto:${home.email}`}>
+          <a className="h01-link h01-pill" href={`mailto:${home.email}`} data-umami-event="contact-email" data-umami-event-location="home-pill">
             <span>Contact me</span> <Send size={16} strokeWidth={1.5} aria-hidden />
           </a>
-          <a className="h01-link h01-pill" href={CV_PDF_URL} download>
+          {/* Umami follows a tracked same-tab link itself, which would open the PDF instead of downloading it. It leaves a _blank link alone. */}
+          <a className="h01-link h01-pill" href={CV_PDF_URL} target="_blank" rel="noreferrer" download data-umami-event="download-cv" data-umami-event-location="home">
             <span>Resume</span> <Download size={16} strokeWidth={1.5} aria-hidden />
           </a>
         </div>
@@ -240,7 +241,7 @@ export default function Home() {
           {home.social.map((l, i) => (
             <Fragment key={l.label}>
               {i > 0 && <span aria-hidden="true">·</span>}
-              <a href={l.href} target="_blank" rel="noopener noreferrer">{l.label}</a>
+              <a href={l.href} target="_blank" rel="noopener noreferrer" data-umami-event={l.event} data-umami-event-location="home">{l.label}</a>
             </Fragment>
           ))}
         </nav>

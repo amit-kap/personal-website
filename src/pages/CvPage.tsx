@@ -7,6 +7,7 @@ import SiteFooter from './SiteFooter'
 import { getCV } from '@/lib/content'
 import { CornerMark } from './WorkParts'
 import { CV_PDF_URL } from '@/lib/cvPdf'
+import { contactEvent } from '@/lib/contactEvent'
 
 /* Workplaces with a work page on the site link to it from the company name. */
 const WORK_PAGES: Record<string, string> = { shift: '/work/shift', veriti: '/work/veriti', checkpoint: '/work/checkpoint' }
@@ -41,7 +42,8 @@ export default function CvPage() {
         {/* The name, with the PDF download at the right end of the same row. */}
         <div className="h01-cv-head" ref={head} data-stuck={stuck}>
           <h1 className="h01-title">{header.name}</h1>
-          <a className="h01-link h01-pill h01-cv-pdf" href={CV_PDF_URL} download>
+          {/* Umami follows a tracked same-tab link itself, which would open the PDF instead of downloading it. It leaves a _blank link alone. */}
+          <a className="h01-link h01-pill h01-cv-pdf" href={CV_PDF_URL} target="_blank" rel="noreferrer" download data-umami-event="download-cv" data-umami-event-location="cv">
             <span>Download</span> <Download size={16} strokeWidth={1.5} aria-hidden />
           </a>
         </div>
@@ -53,7 +55,11 @@ export default function CvPage() {
             components={{
               p: ({ children }) => <p>{children}</p>,
               a: ({ href = '', children }) =>
-                href.startsWith('/') ? <Link to={href}>{children}</Link> : <a href={href} target="_blank" rel="noreferrer">{children}</a>,
+                href.startsWith('/') ? (
+                  <Link to={href}>{children}</Link>
+                ) : (
+                  <a href={href} target="_blank" rel="noreferrer" data-umami-event={contactEvent(href)} data-umami-event-location="cv">{children}</a>
+                ),
             }}
           >
             {header.contacts}

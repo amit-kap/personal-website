@@ -39,8 +39,8 @@
   },
   "email": "amitka111@gmail.com",
   "social": [
-    { "label": "LinkedIn", "href": "https://www.linkedin.com/in/amitkaplinsky" },
-    { "label": "X", "href": "https://x.com/Amitka111" },
-    { "label": "GitHub", "href": "https://github.com/amit-kap" }
+    { "label": "LinkedIn", "href": "https://www.linkedin.com/in/amitkaplinsky", "event": "contact-linkedin" },
+    { "label": "X", "href": "https://x.com/Amitka111", "event": "contact-x" },
+    { "label": "GitHub", "href": "https://github.com/amit-kap", "event": "contact-github" }
   ]
 }

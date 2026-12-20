@@ -66,7 +66,7 @@ Look and feel:
 
 Analytics:
 
-- Umami Cloud counts visits and contact-link clicks (`contact-email`, `contact-linkedin`, `download-cv`).
+- Umami Cloud counts visits and contact-link clicks (`contact-email`, `contact-whatsapp`, `contact-linkedin`, `contact-x`, `contact-github`, `download-cv`), each with a `location`: `home-closing`, `home-pill`, `home` or `cv`.
 - Cloudflare Web Analytics adds Core Web Vitals.
 
 ## Excluded
@@ -93,7 +93,7 @@ See `backlog.md`.
 7. Home matches the Paper design at 1440px and wider. Below that it only shrinks and stacks, with 16px gutters and no horizontal scroll at 390px.
 8. Reduced motion is honoured: the `DotWaves` background respects it, and the Shift block shows its still poster.
 9. Tiles and icon-only buttons have accessible names.
-10. Every contact link carries its `data-umami-event` attribute. The Umami script counts only `amitkap.com`.
+10. Every contact link carries its `data-umami-event` attribute, checked by `src/pages/contactLinks.test.tsx`. The Umami script counts only `amitkap.com`.
 11. The CV and workplace metadata come from `src/content/cv.md`. Only assets referenced in the manifests in `src/lib/content.ts` ship in the build.
 12. Empty and error states: a work page or case study without its `blurb` or `excerpt` (and title) gets no route.
 
