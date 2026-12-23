@@ -120,11 +120,11 @@ function Arrow() {
   return <ArrowUpRight size={16} strokeWidth={1.5} aria-hidden />
 }
 
-/* A home section whose label toggles it open and closed; closed by default. */
+/* A home section whose label toggles it open and closed; open by default. */
 function Section({ label, children }: { label: string; children: ReactNode }) {
-  const [open, setOpen] = useState(false)
+  const [open, setOpen] = useState(true)
   /* Clipped only while folding; once fully open, overflow shows so the side-project previews aren't cut off. */
-  const [settled, setSettled] = useState(false)
+  const [settled, setSettled] = useState(true)
   const id = useId()
   const Icon = open ? Minus : Plus
   const toggle = () => {

@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- **T6** `ux` Home sections open by default: About, Latest case study and Side projects start expanded and can still be collapsed.
 - **T5** `bug` Retired links with a slash return 404: the retired pages redirect with and without a trailing slash.
 - **T4** `bug` Contact clicks are not tracked: every contact link on Home and the CV sends its Umami event again, guarded by a test.
 
