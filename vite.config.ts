@@ -4,6 +4,7 @@ import tailwindcss from '@tailwindcss/vite'
 import fs from 'node:fs'
 import path from 'path'
 import { parseCv, parseWorks, parseCaseStudies } from './src/lib/parseContent'
+import { siteVersion } from './scripts/siteVersion'
 
 const CONTENT_DIR = path.resolve(__dirname, 'src/content')
 
@@ -156,6 +157,7 @@ function tileTunePlugin(): Plugin {
 export default defineConfig({
   // Cloudflare Pages serves from the domain root, so dev and build agree.
   base: '/',
+  define: { __SITE_VERSION__: JSON.stringify(siteVersion(__dirname)) },
   plugins: [react(), tailwindcss(), contentPlugin(), titlesAnimationPlugin(), tileTunePlugin()],
   server: {
     port: process.env.PORT ? Number(process.env.PORT) : 5175,

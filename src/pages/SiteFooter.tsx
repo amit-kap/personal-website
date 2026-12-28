@@ -3,7 +3,7 @@ import { Link, useLocation } from 'react-router-dom'
 import { Bot, Moon, Sun, User } from 'lucide-react'
 import { useHydrated } from '@/lib/useHydrated'
 
-/* The small footer at the end of the new pages: name, local time in Tel Aviv,
+/* The small footer at the end of the new pages: name, version and build, local time in Tel Aviv,
    the human / agent view switch and the light / dark switch. */
 
 /* Local time in Tel Aviv, 24-hour, with its UTC offset (GMT+2 / GMT+3 in summer), refreshed on the minute. */
@@ -91,7 +91,10 @@ export default function SiteFooter() {
 
   return (
     <footer className="h01-footer">
-      <span>© 2026 Amit Kaplinsky</span>
+      <span className="h01-mark">
+        <span>© 2026 Amit Kaplinsky</span>
+        <span>{__SITE_VERSION__}</span>
+      </span>
       <span className="h01-grow" />
       <nav className="h01-switch" aria-label="View">
         <Link to="/" className={agent ? undefined : 'on'} aria-current={agent ? undefined : 'page'} aria-label="Human view" title="Human view">

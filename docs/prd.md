@@ -42,6 +42,7 @@ Home (spec: `docs/redesign/home-spec.md`, matches the Paper design one to one):
 - The Problem as four bordered cards.
 - Proposed Solution: Diagnose, Plan, Build, ending in the founders statement.
 - Footer: headline, "Let's talk" pill, icon-only LinkedIn and CV buttons, copyright and clock.
+- Every page's footer shows the version and build number next to the copyright, as "v1.0 (build 148)": the version from `concept.md` and the count of commits on `main`, read at build time (2026-12-28). On phones it sits under the copyright.
 - Load-in sequence and pill hover (2026-11-25).
 - About, Latest case study and Side projects are collapsible sections, all open by default (2026-12-23).
 - Copy comes from `src/content/home.json`.

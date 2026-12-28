@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- **T3** `feat` Show version and build number in footer: every page's footer shows the version from `concept.md` and the count of commits on `main`, read at build time.
 - **T8** `chore` Add the verify skill: An agent that finishes a change tries it on the real pages, on desktop and phone sizes, in a hidden browser, and looks at it before the commit.
 - **T6** `ux` Home sections open by default: About, Latest case study and Side projects start expanded and can still be collapsed.
 - **T5** `bug` Retired links with a slash return 404: the retired pages redirect with and without a trailing slash.

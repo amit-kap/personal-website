@@ -282,6 +282,7 @@ html[data-theme='dark']:has(.h01), html[data-theme='dark'] body:has(.h01) { back
 /* Room at the end of the text so the last lines clear the fixed footer. */
 .h01-col { padding-bottom: 136px; }
 .h01-footer time { font-variant-numeric: tabular-nums; }
+.h01-mark { display: flex; gap: 0 16px; }
 .h01-grow { flex: 1; }
 .h01-switch { display: flex; gap: 4px; }
 .h01-switch a, .h01-switch button {
@@ -318,6 +319,7 @@ html[data-theme='dark']:has(.h01), html[data-theme='dark'] body:has(.h01) { back
 @media (max-width: 900px) {
   .h01-placeholder { grid-template-columns: 1fr; } /* no side strip on phones, the text gets the full width */
 }
+@media (max-width: 720px) { .h01-mark { flex-direction: column; line-height: 16px; } } /* no room for one line: the version goes under the name */
 @media (max-width: 480px) {
   .h01-footer { gap: 8px; font-size: 12px; }
   .h01-switch a, .h01-switch button { width: 24px; height: 24px; }
