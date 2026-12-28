@@ -6,6 +6,18 @@
 
   Done when: `package.json` lists `@amit-kap/glaze` 0.9.0 or no longer lists it, `AGENTS.md` and `docs/prd.md` match, and `Verify:` passes.
 
+- **T9** `bug` `low` **Footer clock cut off on phones**
+
+  At 390px wide the footer is 27px wider than the screen, so the end of "Tel Aviv · 19:42 GMT+2" is cut off on every page. At 481px it is 12px too wide. It was there before the version was added.
+
+  Done when: at 320, 390 and 481px wide the whole footer fits on the screen on Home and `/cv`.
+
+- **T10** `bug` `low` **Agent view scrolls sideways on phones**
+
+  At 390px wide `/agent` is 487px wider than the screen, so the page scrolls sideways. It is still 156px too wide at 721px.
+
+  Done when: `/agent` has no sideways scroll at 390 and 721px wide.
+
 ---
 
 ## Open items
