@@ -1,6 +1,6 @@
 ## Inbox
 
-- **T7** `chore` `low` **Upgrade Glaze to 0.9.0 or drop it**
+- **T7** `chore` `medium` **Upgrade Glaze to 0.9.0 or drop it**
 
   (from Glaze) 0.9.0 is out. The site asks for `^0.3.0` but has imported nothing from Glaze since its 2026-11-19 rebuild, so drop the dependency unless it will use Glaze again; `AGENTS.md` and `docs/prd.md` still describe a Glaze theme.
 
