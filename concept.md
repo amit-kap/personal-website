@@ -1,6 +1,6 @@
 ---
 name: Personal website
-version: 1.0
+version: 1.1.0
 repo: https://github.com/amit-kap/personal-website
 ---
 
