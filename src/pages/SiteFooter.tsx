@@ -112,8 +112,9 @@ export default function SiteFooter() {
           <Moon size={16} strokeWidth={1.5} aria-hidden />
         </button>
       </div>
-      <span>
-        Tel Aviv · <time>{hydrated ? time : ''}</time>
+      <span className="h01-clock">
+        <span>Tel Aviv<span className="h01-clock-sep"> · </span></span>
+        <time>{hydrated ? time : ''}</time>
       </span>
     </footer>
   )

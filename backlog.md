@@ -22,12 +22,6 @@
 
   Done when: the scheduled job runs and opens one GitHub issue with a suggestion based on Umami and Search Console data.
 
-- **T9** `bug` `low` **Footer clock cut off on phones**
-
-  At 390px wide the footer is 27px wider than the screen, so the end of "Tel Aviv · 19:42 GMT+2" is cut off on every page. At 481px it is 12px too wide. It was there before the version was added.
-
-  Done when: at 320, 390 and 481px wide the whole footer fits on the screen on Home and `/cv`.
-
 ---
 
 ## Needs input

@@ -319,10 +319,24 @@ html[data-theme='dark']:has(.h01), html[data-theme='dark'] body:has(.h01) { back
 @media (max-width: 900px) {
   .h01-placeholder { grid-template-columns: 1fr; } /* no side strip on phones, the text gets the full width */
 }
-@media (max-width: 720px) { .h01-mark { flex-direction: column; line-height: 16px; } } /* no room for one line: the version goes under the name */
+/* No room for one line: the version goes under the name, and the time under the city. */
+@media (max-width: 720px) {
+  .h01-mark, .h01-clock { display: flex; flex-direction: column; line-height: 16px; }
+  .h01-clock { text-align: right; }
+  .h01-clock-sep { display: none; }
+}
 @media (max-width: 480px) {
   .h01-footer { gap: 8px; font-size: 12px; }
   .h01-switch a, .h01-switch button { width: 24px; height: 24px; }
+  .h01-grow { margin-left: -8px; } /* takes back its extra gap, so one row fits from 375px */
+}
+/* The smallest phones: the texts on one row, the two switches under them. */
+@media (max-width: 374px) {
+  .h01-footer { display: grid; grid-template-columns: 1fr auto; height: 80px; padding: 8px 16px; }
+  .h01-grow { display: none; }
+  .h01-clock { grid-area: 1 / 2; }
+  .h01-switch[role="group"] { justify-self: end; }
+  .h01-col { padding-bottom: 128px; }
 }
 
 /* Case study: the home column without the screen wall, set as a long read. Text is a 640px measure at 17px/28px; figures
