@@ -12,6 +12,12 @@
 
   Done when: `/agent` has no sideways scroll at 390 and 721px wide.
 
+- **T11** `bug` `low` **Headline glow widens Home on phones**
+
+  At 390px wide, each time the headline word changes, the glow behind its cursor runs past the right edge. For about half a second Home is 15 to 84px too wide, and the end of the footer clock goes off the screen. The glow came with f879cf9 (2026-11-23).
+
+  Done when: at 320, 390 and 481px wide, Home never gets wider than the screen while the words change.
+
 ---
 
 ## Open items
