@@ -2,8 +2,8 @@
 
 ## Unreleased
 
-## 1.2.0 (2026-12-30)
-- **T12** `feat` Open case study images full screen: every article image in the three case studies opens in the full-screen viewer, by click or keyboard.
+## 1.1.1 (2026-12-30)
+- **T12** `ux` Open case study images full screen: every article image in the three case studies opens in the full-screen viewer, by click or keyboard.
 
 ## 1.1.0 (2026-12-29)
 - **T9** `bug` Footer clock cut off on phones: on phones the time sits under the city, and below 375px the switches get their own row, so the whole footer fits.
