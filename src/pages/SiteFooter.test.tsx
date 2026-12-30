@@ -4,5 +4,5 @@ import SiteFooter from './SiteFooter'
 
 it('shows the version and build number', () => {
   render(<MemoryRouter><SiteFooter /></MemoryRouter>)
-  expect(screen.getByText(/^v\d+\.\d+ \(build \d+\)$/)).toBeInTheDocument()
+  expect(screen.getByText(/^v\d+\.\d+\.\d+ \(build \d+\)$/)).toBeInTheDocument()
 })

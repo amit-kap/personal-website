@@ -22,12 +22,6 @@
 
 ## Open items
 
-- **T12** `feat` `medium` **Open case study images full screen**
-
-  The screenshots in the case studies are too small to read in the column. Clicking one opens it in the full-screen viewer that the work pages already use, in all three case studies.
-
-  Done when: every article image in the three case studies opens full screen by click and by keyboard, and closes with the X, Esc or a click outside it.
-
 - **T2** `feat` `medium` **Weekly data-backed site suggestion job**
 
   (was A1) Once there are a few weeks of Umami and Search Console data (from mid-November 2026), add a scheduled GitHub Actions job that reads both. It opens one data-backed suggestion as a GitHub issue.

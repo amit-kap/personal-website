@@ -51,7 +51,7 @@ Case studies and work:
 
 - Shift material: hero film (new 40s film, 2026-11-05), prototypes and deck work. `npm run deck:shift` runs `scripts/build-shift-embed.mjs`.
 - Live Shift app in the case studies (2026-11-29): the Supervisor case study ends with the live Shift app opened on Assessments, and an Assessment Center fleet dashboard runs inside it.
-- Image lightbox, a Glaze `Dialog` that traps focus.
+- Full-screen image viewer, a native `<dialog>` (`src/pages/useViewer.tsx`): on the work pages' screens, and on every article image in the case studies (2026-12-30). The X, Esc or a click outside the image closes it.
 - The Supervisor case study.
 
 Agents and search:

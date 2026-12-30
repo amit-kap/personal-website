@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+## 1.2.0 (2026-12-30)
+- **T12** `feat` Open case study images full screen: every article image in the three case studies opens in the full-screen viewer, by click or keyboard.
+
 ## 1.1.0 (2026-12-29)
 - **T9** `bug` Footer clock cut off on phones: on phones the time sits under the city, and below 375px the switches get their own row, so the whole footer fits.
 - **T3** `feat` Show version and build number in footer: every page's footer shows the version from `concept.md` and the count of commits on `main`, read at build time.

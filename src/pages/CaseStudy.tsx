@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type CSSProperties } from 'react'
+import { memo, useEffect, useRef, useState, type CSSProperties } from 'react'
 import { Link, Navigate, useParams } from 'react-router-dom'
 import { ArrowLeft } from 'lucide-react'
 import ReactMarkdown from 'react-markdown'
@@ -6,7 +6,8 @@ import remarkGfm from 'remark-gfm'
 import './home01.css'
 import SiteFooter from './SiteFooter'
 import LiveShift from './LiveShift'
-import { getCaseStudyBySlug } from '@/lib/content'
+import { useViewer, type Shown } from './useViewer'
+import { getCaseStudyBySlug, type ContentImage } from '@/lib/content'
 import { useHydrated } from '@/lib/useHydrated'
 
 const base = import.meta.env.BASE_URL
@@ -29,6 +30,84 @@ function readSize(): ReadSize {
   }
 }
 
+/* The story itself. Memoised, because its renderers are new functions on every render: without it, opening an image would
+   rebuild the article and closing it could not return focus to the image that opened it. */
+const Prose = memo(function Prose({ body, images, onOpen }: { body: string; images: Record<string, ContentImage>; onOpen: (s: Shown) => void }) {
+  return (
+    <ReactMarkdown
+      remarkPlugins={[remarkGfm]}
+      components={{
+        hr: () => null,
+        // ```summary and ```stats fences hold "label: text" lines and render as the summary box and the figures row.
+        pre: ({ node, children }) => {
+          const code = node?.children[0]
+          const lang = code?.type === 'element' ? String((code.properties.className as string[] | undefined)?.[0] ?? '') : ''
+          const text = code?.type === 'element' && code.children[0]?.type === 'text' ? code.children[0].value : ''
+          const rows = text.split('\n').filter(Boolean).map((l) => {
+            const i = l.indexOf(':')
+            return [l.slice(0, i).trim(), l.slice(i + 1).trim()]
+          })
+          if (lang === 'language-summary')
+            return (
+              <dl className="h01-tldr">
+                {rows.map(([k, v]) => (
+                  <div key={k}>
+                    <dt>{k}</dt>
+                    <dd>{v}</dd>
+                  </div>
+                ))}
+              </dl>
+            )
+          if (lang === 'language-stats') {
+            const note = rows.find(([k]) => k === 'note')?.[1]
+            return (
+              <figure className="h01-stats">
+                <div>
+                  {rows
+                    .filter(([k]) => k !== 'note')
+                    .map(([k, v]) => (
+                      <p key={k}>
+                        <strong>{k}</strong>
+                        <span>{v}</span>
+                      </p>
+                    ))}
+                </div>
+                {note ? <figcaption>{note}</figcaption> : null}
+              </figure>
+            )
+          }
+          return <pre>{children}</pre>
+        },
+        // A paragraph that holds only images is a figure, or a row of figures; anything else is a normal paragraph.
+        p: ({ node, children }) => {
+          const kids = (node?.children ?? []).filter((c) => !(c.type === 'text' && !c.value.trim()))
+          const onlyImages = kids.length > 0 && kids.every((c) => c.type === 'element' && c.tagName === 'img')
+          return onlyImages ? <div className={kids.length > 1 ? 'h01-figrow' : 'h01-figs'}>{children}</div> : <p>{children}</p>
+        },
+        img: ({ src = '', alt }) => {
+          const image = images[decodeURIComponent(src)]
+          if (!image) return null
+          return (
+            <figure style={{ '--ar': image.width / image.height } as CSSProperties}>
+              <button type="button" className="h01-open" aria-label={`${alt || 'Image'}, open full screen`} onClick={() => onOpen({ src: image.src, alt: alt ?? '' })}>
+                <img src={image.src} width={image.width} height={image.height} alt={alt} loading="lazy" />
+              </button>
+              {alt ? <figcaption>{alt}</figcaption> : null}
+            </figure>
+          )
+        },
+        a: ({ href = '', children }) => (
+          <a href={href} target="_blank" rel="noreferrer">
+            {children}
+          </a>
+        ),
+      }}
+    >
+      {body}
+    </ReactMarkdown>
+  )
+})
+
 export default function CaseStudy() {
   const { slug = '' } = useParams()
   const study = getCaseStudyBySlug(slug)
@@ -37,6 +116,7 @@ export default function CaseStudy() {
   const hydrated = useHydrated()
   const [picked, setSize] = useState<ReadSize | null>(null)
   const size = picked ?? (hydrated ? readSize() : 'large')
+  const { show, dialog } = useViewer()
   const [screen, setScreen] = useState('Assessment Center')
   const pickSize = (next: ReadSize) => {
     try {
@@ -109,75 +189,7 @@ export default function CaseStudy() {
             </>
           )}
           <div className="h01-prose">
-          <ReactMarkdown
-            remarkPlugins={[remarkGfm]}
-            components={{
-              hr: () => null,
-              // ```summary and ```stats fences hold "label: text" lines and render as the summary box and the figures row.
-              pre: ({ node, children }) => {
-                const code = node?.children[0]
-                const lang = code?.type === 'element' ? String((code.properties.className as string[] | undefined)?.[0] ?? '') : ''
-                const text = code?.type === 'element' && code.children[0]?.type === 'text' ? code.children[0].value : ''
-                const rows = text.split('\n').filter(Boolean).map((l) => {
-                  const i = l.indexOf(':')
-                  return [l.slice(0, i).trim(), l.slice(i + 1).trim()]
-                })
-                if (lang === 'language-summary')
-                  return (
-                    <dl className="h01-tldr">
-                      {rows.map(([k, v]) => (
-                        <div key={k}>
-                          <dt>{k}</dt>
-                          <dd>{v}</dd>
-                        </div>
-                      ))}
-                    </dl>
-                  )
-                if (lang === 'language-stats') {
-                  const note = rows.find(([k]) => k === 'note')?.[1]
-                  return (
-                    <figure className="h01-stats">
-                      <div>
-                        {rows
-                          .filter(([k]) => k !== 'note')
-                          .map(([k, v]) => (
-                            <p key={k}>
-                              <strong>{k}</strong>
-                              <span>{v}</span>
-                            </p>
-                          ))}
-                      </div>
-                      {note ? <figcaption>{note}</figcaption> : null}
-                    </figure>
-                  )
-                }
-                return <pre>{children}</pre>
-              },
-              // A paragraph that holds only images is a figure, or a row of figures; anything else is a normal paragraph.
-              p: ({ node, children }) => {
-                const kids = (node?.children ?? []).filter((c) => !(c.type === 'text' && !c.value.trim()))
-                const onlyImages = kids.length > 0 && kids.every((c) => c.type === 'element' && c.tagName === 'img')
-                return onlyImages ? <div className={kids.length > 1 ? 'h01-figrow' : 'h01-figs'}>{children}</div> : <p>{children}</p>
-              },
-              img: ({ src = '', alt }) => {
-                const image = study.bodyImages[decodeURIComponent(src)]
-                if (!image) return null
-                return (
-                  <figure style={{ '--ar': image.width / image.height } as CSSProperties}>
-                    <img src={image.src} width={image.width} height={image.height} alt={alt} loading="lazy" />
-                    {alt ? <figcaption>{alt}</figcaption> : null}
-                  </figure>
-                )
-              },
-              a: ({ href = '', children }) => (
-                <a href={href} target="_blank" rel="noreferrer">
-                  {children}
-                </a>
-              ),
-            }}
-          >
-            {body}
-          </ReactMarkdown>
+            <Prose body={body} images={study.bodyImages} onOpen={show} />
           </div>
         </article>
 
@@ -190,6 +202,7 @@ export default function CaseStudy() {
 
         <SiteFooter />
       </main>
+      {dialog}
     </div>
   )
 }

@@ -413,10 +413,11 @@ html[data-theme='dark']:has(.h01), html[data-theme='dark'] body:has(.h01) { back
 /* Each image is a figure with its alt text as a small grey caption. Images written side by side in the markdown sit in
    one row at the full width, all the same height: each takes a share of the row in proportion to its shape. */
 .h01-article figure { margin: 56px 0; }
+.h01-open { display: block; width: 100%; max-width: 800px; padding: 0; border: 0; border-radius: 8px; background: none; cursor: zoom-in; }
 .h01-article figcaption { margin-top: 12px; font-size: 14px; line-height: 20px; color: var(--h01-caption); }
 .h01-figrow { display: flex; gap: 8px; margin: 56px 0; }
 .h01-figrow figure { flex: var(--ar) 1 0; min-width: 0; margin: 0; }
-.h01-figrow img { border-radius: 4px; }
+.h01-figrow img, .h01-figrow .h01-open { border-radius: 4px; }
 /* In the dark theme the long copy is a step softer than the headings, to cut glare. */
 html[data-theme='dark'] .h01-article p, html[data-theme='dark'] .h01-article li { color: var(--h01-copy); }
 html[data-theme='dark'] .h01-prose > .h01-tldr + p, html[data-theme='dark'] .h01-article blockquote p { color: var(--h01-text); }

@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useCallback, useRef, useState } from 'react'
 import { X } from 'lucide-react'
 
 /** Tune mode: on only while the address has ?tune, and only on the dev server. Nothing is remembered between visits. */
@@ -18,11 +18,11 @@ export type Shown = { src: string; alt: string; video?: boolean }
 export function useViewer() {
   const ref = useRef<HTMLDialogElement>(null)
   const [shown, setShown] = useState<Shown | null>(null)
-  const show = (item: Shown) => {
+  const show = useCallback((item: Shown) => {
     if (tuneOn()) return // while tuning tile placement, nothing opens full screen
     setShown(item)
     ref.current?.showModal()
-  }
+  }, [])
   const dialog = (
     <dialog ref={ref} className="h01-lightbox" aria-label={shown?.alt} onClose={() => setShown(null)} onClick={(e) => e.target === e.currentTarget && ref.current?.close()}>
       <button type="button" className="h01-lightbox-close" aria-label="Close" onClick={() => ref.current?.close()}>
